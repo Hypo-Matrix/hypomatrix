@@ -96,7 +96,15 @@ export type Testimonial = {
   quote: string;
 };
 
-export type Client = { name: string; logo: string };
+export type Client = {
+  name: string;
+  logo: string;
+  /**
+   * Set when `logo` is only a square icon: the name is written next to it.
+   * "invert" suits icons with a dark background, "silhouette" flat shapes.
+   */
+  icon?: "invert" | "silhouette";
+};
 
 export type Faq = { question: string; answer: string };
 

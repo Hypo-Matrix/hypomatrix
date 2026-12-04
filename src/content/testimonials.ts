@@ -59,4 +59,7 @@ export const clients: Client[] = [
   { name: "Advisor Network", logo: "/images/clients/advisor-network.png" },
   { name: "Bizzzly", logo: "/images/clients/bizzzly.png" },
   { name: "Goood Mail", logo: "/images/clients/goood-mail.png" },
+  { name: "MirrorCut", logo: "/images/clients/mirrorcut.png", icon: "invert" },
+  { name: "FounderUplift", logo: "/images/clients/founderuplift.svg", icon: "silhouette" },
+  { name: "U-Center", logo: "/images/clients/ucenter.png", icon: "invert" },
 ];
