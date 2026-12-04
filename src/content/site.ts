@@ -42,6 +42,7 @@ export const site = {
     { title: "Services", href: "/services" },
     { title: "Team", href: "/team" },
     { title: "Works", href: "/works" },
+    { title: "Pricing", href: "/pricing" },
     { title: "Blog", href: "/blog" },
     { title: "Careers", href: "/careers" },
   ] satisfies NavLink[],
@@ -51,6 +52,8 @@ export const site = {
     { title: "Contact Us", href: "/contact" },
     { title: "Our Services", href: "/services" },
     { title: "Works", href: "/works" },
+    { title: "Pricing", href: "/pricing" },
+    { title: "Cost guides", href: "/guides" },
     { title: "FAQ", href: "/faq" },
   ] satisfies NavLink[],
 

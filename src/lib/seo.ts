@@ -49,15 +49,24 @@ export const pageMetadata = (seo: PageSeo): Metadata => {
 };
 
 /** Structured data for search engines: one <script type="application/ld+json">. */
+export const organizationId = () => `${site.url}/#organization`;
+
 export const organizationJsonLd = () => ({
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": organizationId(),
   name: site.name,
   url: site.url,
   logo: absoluteUrl("/web-app-manifest-512x512.png"),
   description: site.description,
   email: site.email,
   telephone: site.phone,
+  founder: {
+    "@type": "Person",
+    "@id": `${absoluteUrl(paths.team.details("sagar-dey"))}#person`,
+    name: "Sagar Dey",
+    url: absoluteUrl(paths.team.details("sagar-dey")),
+  },
   sameAs: site.socials.map((social) => social.href),
 });
 
@@ -66,6 +75,7 @@ export const websiteJsonLd = () => ({
   "@type": "WebSite",
   name: site.name,
   url: site.url,
+  publisher: { "@id": organizationId() },
 });
 
 export const breadcrumbJsonLd = (items: { title: string; path: string }[]) => ({
@@ -96,6 +106,11 @@ export const personJsonLd = (member: Member) => ({
   image: absoluteUrl(member.image),
   url: absoluteUrl(paths.team.details(member.slug)),
   knowsAbout: member.expertise,
-  worksFor: { "@type": "Organization", name: site.name, url: site.url },
+  worksFor: {
+    "@type": "Organization",
+    "@id": organizationId(),
+    name: site.name,
+    url: site.url,
+  },
   sameAs: member.socials.map((social) => social.href),
 });

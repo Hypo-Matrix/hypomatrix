@@ -2,6 +2,7 @@ import { postCategories, posts } from "@/content/blog";
 import { careers } from "@/content/careers";
 import { legalPages } from "@/content/legal";
 import { projects } from "@/content/projects";
+import { guides } from "@/content/guides";
 import { services } from "@/content/services";
 import { team } from "@/content/team";
 import { postsInCategory } from "@/lib/content";
@@ -35,7 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       paths.services.root,
       paths.team.root,
       paths.careers.root,
+      paths.pricing.root,
+      paths.pricing.estimator,
+      paths.guides.root,
     ].map((path) => entry(path, 0.8, "weekly")),
+    ...guides.map((guide) =>
+      entry(paths.guides.details(guide.slug), 0.8, "monthly")
+    ),
     ...services.map((item) =>
       entry(paths.services.details(item.slug), 0.8, "monthly")
     ),

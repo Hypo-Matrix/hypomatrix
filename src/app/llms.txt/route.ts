@@ -1,0 +1,63 @@
+import { posts } from "@/content/blog";
+import { guides } from "@/content/guides";
+import { formatRange, formatUsd, pricing } from "@/content/pricing";
+import { projects } from "@/content/projects";
+import { services } from "@/content/services";
+import { site } from "@/content/site";
+import { absoluteUrl } from "@/lib/seo";
+import paths from "@/router/paths";
+
+export const dynamic = "force-static";
+
+const link = (title: string, path: string, note?: string) =>
+  `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ""}`;
+
+/** A plain-text summary of the site for AI assistants (llmstxt.org). */
+export function GET() {
+  const body = [
+    `# ${site.name}`,
+    "",
+    `> ${site.description}`,
+    "",
+    "## Services",
+    ...services.map((service) =>
+      link(service.title, paths.services.details(service.slug), service.description)
+    ),
+    "",
+    "## Pricing",
+    link("Pricing", paths.pricing.root, `${formatUsd(pricing.hourlyRate)}/hour; fixed-scope projects; dedicated developers billed monthly`),
+    ...pricing.projects.map((project) =>
+      link(project.title, paths.guides.details(project.guideSlug), formatRange(project.min, project.max))
+    ),
+    link("Cost estimator", paths.pricing.estimator),
+    "",
+    "## Cost guides",
+    ...guides.map((guide) => link(guide.title, paths.guides.details(guide.slug), guide.answer)),
+    "",
+    "## Work",
+    ...projects.map((project) =>
+      link(project.title, paths.works.details(project.slug), project.description)
+    ),
+    "",
+    "## Company",
+    link("About", paths.about),
+    link("Team", paths.team.root),
+    link("Sagar Dey, founder", paths.team.details("sagar-dey")),
+    link("FAQ", paths.faq),
+    link("Careers", paths.careers.root),
+    link("Contact", paths.contact),
+    "",
+    "## Blog",
+    ...posts.map((post) =>
+      link(post.title, paths.blog.details(post.slug), post.description)
+    ),
+    "",
+    "## Contact",
+    `- Email: ${site.email}`,
+    "",
+  ].join("\n");
+
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

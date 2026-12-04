@@ -3,6 +3,14 @@ const paths = {
   about: "/about",
   contact: "/contact",
   faq: "/faq",
+  pricing: {
+    root: "/pricing",
+    estimator: "/pricing/cost-estimator",
+  },
+  guides: {
+    root: "/guides",
+    details: (slug: string) => `/guides/${slug}`,
+  },
   works: {
     root: "/works",
     details: (slug: string) => `/works/${slug}`,
