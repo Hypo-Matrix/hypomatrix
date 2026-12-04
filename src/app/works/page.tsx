@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo";
 import paths from "@/router/paths";
 
 export const metadata = pageMetadata({
-  title: "Projects",
+  title: "Case Studies: Web, Mobile, SaaS & AI Projects",
   description:
-    "Websites, mobile apps and desktop software HypoMatrix has designed and built for clients around the world.",
+    "Case studies of the platforms HypoMatrix has designed and built: job platforms, startup communities, SaaS, marketplaces, sports data and AI products.",
   path: paths.works.root,
 });
 
@@ -22,12 +22,20 @@ const WorksPage = () => (
           Products we&apos;ve <em>designed and built</em>
         </>
       }
-      description="A look at the products we have designed, built and launched."
+      description="Platforms, SaaS products, marketplaces and AI tools we have designed, built and kept running for clients around the world."
     />
 
     <Section>
       {projects.length > 0 ? (
-        <ProjectGrid projects={projects} />
+        <>
+          <ProjectGrid projects={projects} />
+          <div className="mt-16 flex flex-wrap items-center gap-4 border-t pt-10">
+            <p className="text-lead">
+              Want to see something similar to your idea?
+            </p>
+            <BookLink arrow>Ask for a walkthrough or references</BookLink>
+          </div>
+        </>
       ) : (
         <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-dashed border-input px-8 py-16 text-center">
           <h2 className="font-heading text-subtitle">

@@ -1,12 +1,21 @@
+import { Mail, Rocket, Sparkles } from "lucide-react";
 import type { Project } from "./types";
 
-// Products we have built. Featured ones also show on the home page.
-// To add one, copy an entry, put its images in public/images/works/, and edit it.
+// Case studies, strongest first. Featured ones also scroll on the home page.
+//
+// Naming a client: set `client`. Keeping one confidential: set
+// `confidential: true` and leave out `client`, `image` and `previewLink`;
+// describe the product, never anything that identifies the company.
 export const projects: Project[] = [
   {
     slug: "mirrorcut",
     title: "MirrorCut",
-    category: "AI-powered application",
+    category: "AI video editor",
+    industry: "AI & creator tools",
+    role: "Our own product: design, engineering and infrastructure",
+    period: "2026 – present",
+    stack: ["Next.js", "TypeScript", "AI agents", "Terraform", "CI/CD"],
+    icon: Sparkles,
     description:
       "An AI video editor for ads, Shorts and podcasts. Its agent cuts, captions and adds motion graphics to your own recordings, and you review every change.",
     image: "/images/works/mirrorcut.png",
@@ -26,9 +35,52 @@ export const projects: Project[] = [
 `,
   },
   {
+    slug: "rivelio",
+    title: "Rivelio",
+    category: "Job platform",
+    client: "Rivelio",
+    industry: "HR & public sector",
+    role: "Product engineering, embedded in the client's team for a year",
+    period: "1 year",
+    stack: ["Web app", "Search & alerts", "Subscriptions"],
+    description:
+      "Italy's search engine for public-sector job calls and competitions for psychologists, educators and pedagogists, used by more than 21,000 professionals.",
+    image: "/images/works/rivelio.jpg",
+    previewLink: "https://rivelio.it",
+    tags: ["Job platform", "Search & alerts", "Subscriptions", "Web app"],
+    featured: true,
+    content: `
+<p>Rivelio is the job search engine for public-sector calls and competitions ("bandi e concorsi") in Italy, built for psychologists, educators and pedagogists. It gathers new openings from across the country every day, so professionals no longer have to check dozens of public websites by hand.</p>
+<h3>What the platform does</h3>
+<ul>
+  <li>A page for each profession, with the calls that match it</li>
+  <li>Search and filters to explore openings and apply</li>
+  <li>Real-time alerts when a new call matches a user's profile</li>
+  <li>Subscription plans and account management</li>
+  <li>A magazine with guidance on working in the public sector</li>
+</ul>
+<h3>Working together</h3>
+<p>HypoMatrix worked with the Rivelio team for a year. Our engineers took full ownership of parts of the platform and also worked inside Rivelio's own team, alongside their product and engineering leads.</p>
+<blockquote>"Our company collaborated with HypoMatrix for a year, and the experience was excellent." — Matteo Stievano, Co-Founder, Rivelio</blockquote>
+<p>Today Rivelio serves more than 21,000 professionals and lists over 160 new calls every day (figures from rivelio.it, December 2026).</p>
+`,
+  },
+  {
     slug: "upfounder-builder",
     title: "Upfounder Builder",
-    category: "AI-powered application",
+    category: "AI app builder",
+    industry: "AI & developer tools",
+    role: "Product engineering: builder engine, AI engine and infrastructure",
+    period: "2025 – present",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "Serverless functions",
+      "Docker",
+      "CI/CD",
+    ],
+    icon: Rocket,
     description:
       "Describe what you want and Upfounder Builder builds a real web app you can refine, preview and publish, with no setup and no boilerplate.",
     image: "/images/works/upfounder-builder.png",
@@ -37,20 +89,224 @@ export const projects: Project[] = [
     featured: true,
     content: `
 <p>Upfounder Builder turns an idea into a working app. You describe it once, and it builds a real web app you can keep refining in the same chat, preview as you go and publish when it is ready.</p>
-<h3>One chat. Full control.</h3>
-<p>Three steps and zero setup: describe the app, refine it in conversation, and publish it. Everything a first version needs is built in, so founders can test an idea without writing boilerplate.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The builder front-end engine</strong>: the chat, live preview and editor</li>
+  <li><strong>The core engine</strong> that turns a description into a working project</li>
+  <li><strong>A Python AI engine</strong> with automated tests, and serverless functions for publishing</li>
+  <li><strong>A shared sign-in service</strong> used across the Upfounder products</li>
+</ul>
+`,
+  },
+  {
+    slug: "cofounderslab",
+    title: "CoFoundersLab",
+    category: "Startup community",
+    client: "CoFoundersLab",
+    industry: "Startups & entrepreneurship",
+    role: "Full product engineering: web, back end, mobile and admin",
+    period: "2023 – present",
+    stack: [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "React Native",
+      "Strapi",
+      "Docker",
+      "CI/CD",
+    ],
+    description:
+      "The startup community to start, grow and fund a business: founders find co-founders, advice and funding. We build and run the platform end to end.",
+    image: "/images/works/cofounderslab.jpg",
+    previewLink: "https://cofounderslab.com",
+    tags: ["Community", "Matching", "Web & mobile"],
+    featured: true,
+    content: `
+<p>CoFoundersLab is one of the largest startup communities online: a place to start, grow and fund a business, find a co-founder and get the right advice. HypoMatrix is its engineering team, building and running the platform across web, back end, mobile and internal tools.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The main web platform</strong>: profiles, co-founder matching, community and messaging, rebuilt on Next.js</li>
+  <li><strong>A shared back end</strong> in NestJS that also powers the Upfounder network, with automated tests, Docker and continuous deployment</li>
+  <li><strong>CFL School</strong>: courses and learning for founders</li>
+  <li><strong>An advisory board platform</strong>, with its own dashboard and back end</li>
+  <li><strong>Launch</strong>: a mobile app and real-time chat for founders, plus a dedicated community chat for female founders</li>
+  <li><strong>Admin tools and a content system</strong> (Strapi) so the team can run the community day to day</li>
+</ul>
+<h3>Scale of the work</h3>
+<p>The platform's main repositories hold thousands of commits from more than ten engineers since 2023, and the work continues today.</p>
+`,
+  },
+  {
+    slug: "u-center",
+    title: "U-Center",
+    category: "Community & affiliate platform",
+    client: "U-Center",
+    industry: "Community & fintech",
+    role: "Full product engineering: platform, back end, admin and support tools",
+    period: "2026 – present",
+    stack: [
+      "Next.js",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "CI/CD",
+      "Crypto payments",
+    ],
+    description:
+      "The learning home of the U-TOPIA ecosystem: a membership community with an affiliate hub, referral rewards, commission tracking, crypto checkout and withdrawals.",
+    image: "/images/works/ucenter.jpg",
+    previewLink: "https://www.u.center",
+    tags: ["Community", "Affiliate", "Payments"],
+    featured: true,
+    content: `
+<p>U-Center is the learning home of the U-TOPIA ecosystem: a membership community combined with an affiliate hub. Members join on a tier, learn and collaborate inside the community, and earn rewards through an ambassador and referral programme.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The member platform</strong>: landing and membership tiers, sign-up and secure password recovery, community and messaging</li>
+  <li><strong>The affiliate hub</strong>: referral links, multi-level commission tracking and an ambassador rewards programme</li>
+  <li><strong>Payments</strong>: checkout with crypto payments and webhooks from an institutional custody provider, plus withdrawal requests and processing</li>
+  <li><strong>Admin and support</strong>: an admin dashboard, a support-ticket system and a coworking module</li>
+  <li><strong>Release discipline</strong>: separate dev, staging and production environments, a test harness for payments, automated security tooling and continuous deployment</li>
+</ul>
+`,
+  },
+  {
+    slug: "gooodmail",
+    title: "Goood Mail",
+    category: "Email marketing SaaS",
+    client: "Goood Mail",
+    industry: "Marketing technology",
+    role: "Web app and back end",
+    period: "2025 – 2026",
+    stack: ["Next.js", "NestJS", "TypeScript", "Docker", "Automated tests"],
+    description:
+      "An all-in-one email marketing and automation platform: campaigns, transactional email, contact lists and smart automation.",
+    image: "/images/works/gooodmail.jpg",
+    previewLink: "https://www.gooodmail.com",
+    tags: ["SaaS", "Email", "Automation"],
+    featured: true,
+    content: `
+<p>Goood Mail is an email marketing and automation platform for businesses: design and send campaigns, deliver transactional email, manage contact lists and automate follow-ups.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The web app</strong> in Next.js: campaign management, an email builder, contacts, templates and reporting dashboards</li>
+  <li><strong>The back end</strong> in NestJS: sending, lists, automation and analytics, with Docker, deployment configuration and automated tests</li>
+</ul>
+<p>The web app alone took several hundred commits, most of them from one of our senior engineers.</p>
+`,
+  },
+  {
+    slug: "zeework",
+    title: "ZeeWork",
+    category: "Freelance marketplace",
+    client: "ZeeWork",
+    industry: "Future of work",
+    role: "Marketplace, time-tracking app, back end and dashboards",
+    period: "2024 – 2026",
+    stack: ["React", "Next.js", "Node.js", "NestJS", "TypeScript", "Docker"],
+    image: "/images/works/zeework.jpg",
+    previewLink: "https://www.zeework.co",
+    description:
+      "A marketplace connecting freelancers and clients, with project bidding, messaging, secure payments and a time-tracking app for billable hours.",
+    tags: ["Marketplace", "Payments", "Time tracking"],
+    featured: true,
+    content: `
+<p>ZeeWork connects talented freelancers with clients and streamlines how they work together, from the first brief to the final payment.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The marketplace</strong>: browse freelance services, post a project and receive competitive bids</li>
+  <li><strong>Collaboration</strong>: messaging between clients and freelancers inside the platform</li>
+  <li><strong>Payments</strong>: secure payment processing for freelance work</li>
+  <li><strong>A time-tracking app</strong> with its own back end, so hourly work is recorded and billed accurately</li>
+  <li><strong>Dashboards</strong> for clients, freelancers and the ZeeWork team, rebuilt in a second version in 2026</li>
+</ul>
+<p>The web front end and back end hold more than 3,500 commits between them.</p>
+`,
+  },
+  {
+    slug: "sportinerd",
+    title: "Sportinerd",
+    category: "Sports data & fantasy",
+    client: "Sportinerd",
+    industry: "Sports & media",
+    role: "Product engineering and data engineering",
+    period: "2024 – 2026",
+    stack: [
+      "Next.js",
+      "Fastify",
+      "Node.js",
+      "Python",
+      "Data pipelines",
+      "CI/CD",
+    ],
+    description:
+      "A sports ecosystem with real-time live scores, match data and analytics, and fantasy football tournaments, fed by our own data pipelines and prediction models.",
+    image: "/images/works/sportinerd.jpg",
+    previewLink: "https://sportinerd.com",
+    tags: ["Live data", "Fantasy sports", "Analytics"],
+    featured: true,
+    content: `
+<p>Sportinerd is a sports ecosystem for football fans: real-time live scores, in-depth match data and analytics, news, and fantasy football with tournaments, predictions and interactive challenges.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The fan-facing web app</strong>: live scores, a match centre, player statistics and predictions</li>
+  <li><strong>The fantasy game</strong>: team building, tournaments, a points engine that scores every player for every fixture, player pricing and a fantasy API</li>
+  <li><strong>Data pipelines</strong>: collectors and ETL jobs that bring in match and player data, plus scheduled jobs that keep it fresh</li>
+  <li><strong>Analytics and models</strong>: prediction models, fixture difficulty ratings and player heatmaps</li>
+  <li><strong>Admin tools</strong> and an image-generation service for shareable graphics</li>
+</ul>
+<p>The work includes the fantasy platform that preceded Sportinerd, Play Fantasy 365.</p>
+`,
+  },
+  {
+    slug: "founderuplift",
+    title: "FounderUplift",
+    category: "AI startup validation",
+    industry: "Startups & AI",
+    role: "Website, back end, admin dashboard and AI research engine",
+    period: "2025 – present",
+    stack: [
+      "Next.js",
+      "NestJS",
+      "Drizzle ORM",
+      "React",
+      "Python",
+      "Turborepo",
+      "Docker",
+    ],
+    description:
+      "A startup ecosystem where founders validate ideas with AI-powered market insights and customer feedback, and connect with investors.",
+    image: "/images/works/founderuplift.jpg",
+    previewLink: "https://founderuplift.com",
+    tags: ["AI", "Startups", "Marketplace"],
+    featured: true,
+    content: `
+<p>FounderUplift helps founders validate an idea before they build it. It combines AI-powered market insights and real customer feedback, helps founders become investor-ready, and lets investors discover promising startups.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The public website</strong> in Next.js, including idea exploration and the validation flow</li>
+  <li><strong>The API</strong> in NestJS with Drizzle ORM, the single gateway to the database</li>
+  <li><strong>An internal admin dashboard</strong> in React</li>
+  <li><strong>An AI research engine</strong> in Python that gathers and analyses market signals for each idea</li>
+  <li><strong>A monorepo</strong> (Turborepo) with shared validation schemas, so the website, dashboard and API always agree on the data</li>
+</ul>
 `,
   },
   {
     slug: "upfounder",
     title: "Upfounder",
-    category: "Web platform",
+    category: "Founder network",
+    industry: "Startups & entrepreneurship",
+    role: "Product engineering: web app, back end, dashboard and media services",
+    period: "2025 – present",
+    stack: ["Next.js", "NestJS", "TypeScript", "Docker", "CI/CD"],
+    icon: Mail,
     description:
       "A network where founders hold each other accountable: goal tracking, weekly live sessions, expert advice and investor sessions in one place.",
     image: "/images/works/upfounder.png",
     previewLink: "https://upfounder.co",
     tags: ["Community", "Web platform"],
-    featured: true,
     content: `
 <p>Upfounder is an entrepreneurial network where like-minded founders connect, meet and collaborate, and hold each other accountable for what they set out to do.</p>
 <h3>Everything a founder needs to stay on track</h3>
@@ -61,6 +317,8 @@ export const projects: Project[] = [
   <li>Expert advice and investor sessions</li>
   <li>Resources for every stage</li>
 </ul>
+<h3>What we built</h3>
+<p>The accountability web app and its back end, the founder dashboard, and media and video services, sharing a back end with CoFoundersLab.</p>
 `,
   },
 ];

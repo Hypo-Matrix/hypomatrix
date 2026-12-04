@@ -46,15 +46,28 @@ export type Service = {
 export type Project = {
   slug: string;
   title: string;
+  /** Small label above the title, e.g. "Job platform". */
   category: string;
   description: string;
-  image: string;
+  /**
+   * Who it was for. Leave out for our own products. For a confidential client,
+   * set `confidential` instead: no name, logo, link or screenshot is shown.
+   */
+  client?: string;
+  confidential?: boolean;
+  industry: string;
+  /** What HypoMatrix did on it. */
+  role: string;
+  /** e.g. "2023 – present". */
+  period?: string;
+  stack?: string[];
+  /** A screenshot. Without one, a designed cover with `icon` is shown. */
+  image?: string;
+  icon?: LucideIcon;
   gallery?: string[];
   previewLink?: string;
-  /** ISO dates, e.g. "2026-01-15". */
-  startDate?: string;
-  endDate?: string;
   tags?: string[];
+  /** Shown in the scrolling row on the home page. */
   featured?: boolean;
   /** HTML shown on the project page. */
   content: string;

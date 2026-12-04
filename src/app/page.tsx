@@ -1,7 +1,7 @@
 import HomeHero from "@/components/sections/home-hero";
 import LatestPosts from "@/components/sections/latest-posts";
 import Process from "@/components/sections/process";
-import ProjectGrid from "@/components/sections/project-grid";
+import ProjectMarquee from "@/components/sections/project-marquee";
 import ServicesList from "@/components/sections/services-list";
 import Stats from "@/components/sections/stats";
 import TeamPowerTree from "@/components/sections/team-power-tree";
@@ -17,7 +17,7 @@ import Link from "next/link";
 
 const HomePage = () => {
   const featured = projects.filter((project) => project.featured);
-  const shownProjects = (featured.length ? featured : projects).slice(0, 4);
+  const shownProjects = featured.length ? featured : projects;
 
   return (
     <>
@@ -48,21 +48,22 @@ const HomePage = () => {
       {shownProjects.length > 0 && (
         <Section>
           <SectionHeading
-            eyebrow="Complete work"
+            eyebrow="Case studies"
             title={
               <>
-                Products we&apos;ve <em>designed and built</em>
+                Platforms we&apos;ve <em>designed and built</em>
               </>
             }
+            description="Job platforms, startup communities, SaaS, marketplaces, sports data and AI products, for clients around the world."
             action={
               <Button asChild variant="outline">
                 <Link href={paths.works.root}>
-                  View all projects <ArrowRight />
+                  All case studies <ArrowRight />
                 </Link>
               </Button>
             }
           />
-          <ProjectGrid projects={shownProjects} />
+          <ProjectMarquee projects={shownProjects} />
         </Section>
       )}
 
