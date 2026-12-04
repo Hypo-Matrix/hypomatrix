@@ -104,6 +104,8 @@ export type Client = {
    * "invert" suits icons with a dark background, "silhouette" flat shapes.
    */
   icon?: "invert" | "silhouette";
+  /** Width ÷ height of a wordmark `logo`, cropped to its ink: sizes every logo to the same area. */
+  ratio?: number;
 };
 
 export type Faq = { question: string; answer: string };

@@ -110,7 +110,7 @@ const HomeHero = () => (
                 <ClientMark
                   client={client}
                   hidden={index >= clients.length}
-                  className="max-h-7 opacity-55"
+                  className="opacity-55"
                 />
               </li>
             ))}
