@@ -1,70 +1,46 @@
-import { getPage, getPages } from "@/services/apis/page";
-import { generatePageMetadata } from "@/utils/page-metadata";
-import PageDetailsView from "@/views/page-details";
-import { Metadata } from "next";
+import PageHero from "@/components/site/page-hero";
+import Prose from "@/components/site/prose";
+import { Section } from "@/components/site/section";
+import { legalPages } from "@/content/legal";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
+type Props = { params: Promise<{ slug: string }> };
 
-type Props = {
-  params: Promise<{ slug: string }>;
+const find = (slug: string) => legalPages.find((page) => page.slug === slug);
+
+export const dynamicParams = false;
+
+export const generateStaticParams = () =>
+  legalPages.map((page) => ({ slug: page.slug }));
+
+export const generateMetadata = async ({ params }: Props) => {
+  const page = find((await params).slug);
+  if (!page) return {};
+
+  return pageMetadata({
+    title: page.title,
+    description: `${page.title} of HypoMatrix.`,
+    path: `/${page.slug}`,
+  });
 };
 
-async function PageDetails(props: Props) {
-  const { slug } = await props.params;
-  const pageRes = await getPage(slug);
-
-  if (!pageRes.data) {
-    notFound();
-  }
+/** Privacy policy, terms and any other plain text page in content/legal.ts. */
+const LegalPage = async ({ params }: Props) => {
+  const page = find((await params).slug);
+  if (!page) notFound();
 
   return (
     <>
-      <PageDetailsView page={pageRes.data} />
+      <PageHero
+        crumbs={[{ title: page.title, path: `/${page.slug}` }]}
+        title={page.title}
+      />
+      <Section>
+        <Prose html={page.content} className="mx-auto max-w-3xl" />
+      </Section>
     </>
   );
-}
-
-export default PageDetails;
-
-// ----------------------------------------------------------------------
-
-export async function generateStaticParams() {
-  const dataRes = await getPages();
-
-  if (!dataRes.data) {
-    return [];
-  }
-
-  return dataRes.data
-    .filter(
-      (item) =>
-        ![
-          "about",
-          "blog",
-          "contact",
-          "faq",
-          "works",
-          "services",
-          "careers",
-          "team",
-        ].includes(item.slug)
-    )
-    .map((item) => ({
-      slug: item.slug,
-    }));
-}
-
-// ----------------------------------------------------------------------
-
-export const generateMetadata = async (props: Props): Promise<Metadata> => {
-  const { slug } = await props.params;
-  const { data } = await getPage(slug);
-
-  if (!data) {
-    return {};
-  }
-
-  return {
-    ...generatePageMetadata(data?.metaTags, "/" + slug),
-  };
 };
+
+export default LegalPage;

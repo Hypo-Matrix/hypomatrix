@@ -1,35 +1,60 @@
+/* The site is dark everywhere. */
 :root {
-  --background: rgb(8, 11, 17);
-  --foreground: rgb(255, 255, 255);
-  --card: rgb(14, 19, 30);
-  --card-foreground: rgb(255, 255, 255);
-  --popover: rgb(14, 19, 30);
-  --popover-foreground: rgb(255, 255, 255);
-  --primary: rgb(62, 129, 254);
-  --primary-foreground: rgb(255, 255, 255);
-  --secondary: rgb(22, 30, 46);
-  --secondary-foreground: rgb(255, 255, 255);
-  --muted: rgb(22, 30, 46);
-  --muted-foreground: rgb(148, 161, 184);
-  --accent: rgb(30, 42, 66);
-  --accent-foreground: rgb(255, 255, 255);
-  --destructive: rgb(230, 0, 11);
-  --destructive-foreground: rgb(230, 0, 11);
-  --border: rgb(38, 51, 77);
-  --input: rgb(38, 51, 77);
+  --background: rgb(16, 14, 14);
+  --foreground: rgb(253, 255, 240);
+  --card: rgb(24, 21, 21);
+  --card-foreground: rgb(253, 255, 240);
+  --popover: rgb(24, 21, 21);
+  --popover-foreground: rgb(253, 255, 240);
+  --primary: rgb(253, 255, 240);
+  --primary-foreground: rgb(16, 14, 14);
+  --secondary: rgb(32, 29, 28);
+  --secondary-foreground: rgb(253, 255, 240);
+  --muted: rgb(30, 27, 27);
+  --muted-foreground: rgb(158, 157, 150);
+  --accent: rgb(36, 32, 31);
+  --accent-foreground: rgb(253, 255, 240);
+  --destructive: rgb(255, 99, 88);
+  --destructive-foreground: rgb(255, 99, 88);
+  --border: rgb(44, 40, 39);
+  --input: rgb(60, 55, 54);
   --ring: rgb(62, 129, 254);
-  --chart-1: rgb(62, 129, 254);
-  --chart-2: rgb(34, 197, 220);
-  --chart-3: rgb(120, 102, 255);
-  --chart-4: rgb(96, 165, 250);
-  --chart-5: rgb(147, 197, 253);
-  --radius: 0.5rem;
-  --sidebar: rgb(14, 19, 30);
-  --sidebar-foreground: rgb(255, 255, 255);
-  --sidebar-primary: rgb(62, 129, 254);
-  --sidebar-primary-foreground: rgb(255, 255, 255);
-  --sidebar-accent: rgb(30, 42, 66);
-  --sidebar-accent-foreground: rgb(255, 255, 255);
-  --sidebar-border: rgb(38, 51, 77);
-  --sidebar-ring: rgb(62, 129, 254);
+  --radius: 0.75rem;
+
+  /* The one accent: the logo's blue. */
+  --brand: rgb(62, 129, 254);
+  --brand-foreground: rgb(255, 255, 255);
+  /* The second colour: a warm sunrise orange that pairs with the blue. */
+  --warm: rgb(255, 138, 76);
+  /* Accent words in headlines run from a light logo blue into a light warm tone. */
+  --accent-from: rgb(143, 184, 255);
+  --accent-to: rgb(255, 184, 130);
+  /* Soft colours of the glow: warm, the logo's blue, and peach. */
+  --glow-a: rgb(255, 128, 72);
+  --glow-b: rgb(62, 129, 254);
+  --glow-c: rgb(255, 199, 143);
+
+  color-scheme: dark;
+}
+
+/* A deeper black for the frame: navbar, page heads, the company band, footer. */
+.ink {
+  --background: rgb(10, 9, 9);
+  --card: rgb(20, 18, 18);
+  --popover: rgb(20, 18, 18);
+
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Light panel for third-party forms that draw dark text (the Tally application form). */
+.paper {
+  --background: rgb(250, 248, 243);
+  --foreground: rgb(21, 19, 18);
+  --card: rgb(250, 248, 243);
+  --card-foreground: rgb(21, 19, 18);
+  --muted-foreground: rgb(104, 99, 91);
+  --border: rgb(226, 221, 209);
+
+  color-scheme: light;
 }
