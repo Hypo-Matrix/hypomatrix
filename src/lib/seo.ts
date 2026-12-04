@@ -67,6 +67,21 @@ export const organizationJsonLd = () => ({
     name: "Sagar Dey",
     url: absoluteUrl(paths.team.details("sagar-dey")),
   },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Moulvibazar",
+    addressRegion: "Sylhet",
+    addressCountry: "BD",
+  },
+  areaServed: "Worldwide",
+  knowsAbout: [
+    "Web application development",
+    "Mobile app development",
+    "SaaS development",
+    "MVP development",
+    "AI application development",
+    "Desktop application development",
+  ],
   sameAs: site.socials.map((social) => social.href),
 });
 

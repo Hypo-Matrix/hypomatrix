@@ -1,6 +1,6 @@
 import PageHero from "@/components/site/page-hero";
 import { Section, SectionHeading } from "@/components/site/section";
-import { comparisonGuides, costGuides, type Guide } from "@/content/guides";
+import { comparisonGuides, costGuides, planningGuides, type Guide } from "@/content/guides";
 import { formatRange, projectPrice } from "@/content/pricing";
 import { pageMetadata } from "@/lib/seo";
 import paths from "@/router/paths";
@@ -10,7 +10,7 @@ import Link from "next/link";
 export const metadata = pageMetadata({
   title: "Software Development Cost Guides & Comparisons",
   description:
-    "What it costs to build an MVP, app, SaaS or AI app, plus plain comparisons: agency vs freelancer, React Native vs Flutter, fixed price vs hourly.",
+    "What it costs to build an MVP, app, SaaS or AI app, plain comparisons, how long an app takes and how to choose a development company.",
   path: paths.guides.root,
 });
 
@@ -75,6 +75,18 @@ const GuidesPage = () => (
         }
       />
       <GuideGrid guides={comparisonGuides} />
+    </Section>
+
+    <Section>
+      <SectionHeading
+        eyebrow="Planning"
+        title={
+          <>
+            Planning your <em>build</em>
+          </>
+        }
+      />
+      <GuideGrid guides={planningGuides} />
     </Section>
   </>
 );

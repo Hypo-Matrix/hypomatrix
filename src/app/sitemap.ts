@@ -44,6 +44,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       paths.guides.root,
       paths.hire.root,
       paths.resources.root,
+      paths.glossary,
+      paths.company,
+      paths.bangladesh,
     ].map((path) => entry(path, 0.8, "weekly")),
     ...hirePages.map((page) =>
       entry(paths.hire.details(page.slug), 0.8, "monthly")

@@ -7,6 +7,7 @@ import {
   type ProjectType,
 } from "./pricing";
 import { comparisons } from "./comparisons";
+import { planningGuides as planning } from "./planning";
 import type { Faq } from "./types";
 
 export type ComparisonTable = {
@@ -18,7 +19,7 @@ export type ComparisonTable = {
 
 export type Guide = {
   slug: string;
-  kind: "cost" | "comparison";
+  kind: "cost" | "comparison" | "planning";
   /** Cost guides: which confirmed price range the guide is about. */
   project?: ProjectType;
   /** Comparison guides: the side-by-side table. */
@@ -279,11 +280,15 @@ export const guides: Guide[] = [
   },
 ];
 
-guides.push(...comparisons);
+guides.push(...comparisons, ...planning);
 
 export const costGuides = guides.filter((guide) => guide.kind === "cost");
 export const comparisonGuides = guides.filter(
   (guide) => guide.kind === "comparison"
+);
+
+export const planningGuides = guides.filter(
+  (guide) => guide.kind === "planning"
 );
 
 export const findGuide = (slug: string) =>

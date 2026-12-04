@@ -4,6 +4,9 @@ const paths = {
   contact: "/contact",
   faq: "/faq",
   process: "/process",
+  glossary: "/glossary",
+  company: "/company",
+  bangladesh: "/software-development-company-bangladesh",
   hire: {
     root: "/hire",
     details: (slug: string) => `/hire/${slug}`,

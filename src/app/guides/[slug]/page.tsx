@@ -54,8 +54,10 @@ const GuidePage = async ({ params }: Props) => {
 
   const project = guide.project ? projectPrice(guide.project) : undefined;
   const url = absoluteUrl(paths.guides.details(guide.slug));
+  // Same kind first, then any other guide, so there are always three.
   const others = guides
-    .filter((item) => item.slug !== guide.slug && item.kind === guide.kind)
+    .filter((item) => item.slug !== guide.slug)
+    .sort((a, b) => Number(b.kind === guide.kind) - Number(a.kind === guide.kind))
     .slice(0, 3);
 
   return (
@@ -106,7 +108,9 @@ const GuidePage = async ({ params }: Props) => {
 
             {guide.table && (
               <>
-                <h2 className="mt-14 font-heading text-title">Side by side</h2>
+                <h2 className="mt-14 font-heading text-title">
+                  {guide.kind === "planning" ? "Effort by project type" : "Side by side"}
+                </h2>
                 <div className="mt-6">
                   <ComparisonTable table={guide.table} />
                 </div>
@@ -186,7 +190,11 @@ const GuidePage = async ({ params }: Props) => {
 
       <Section>
         <SectionHeading
-          eyebrow={guide.kind === "cost" ? "More cost guides" : "More comparisons"}
+          eyebrow={
+            { cost: "More cost guides", comparison: "More comparisons", planning: "More guides" }[
+              guide.kind
+            ]
+          }
           title="Keep reading"
         />
         <ul className="grid border-l border-t sm:grid-cols-3">

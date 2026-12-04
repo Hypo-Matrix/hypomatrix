@@ -57,6 +57,9 @@ export const site = {
     { title: "Guides", href: "/guides" },
     { title: "Hire developers", href: "/hire" },
     { title: "Free resources", href: "/resources" },
+    { title: "Glossary", href: "/glossary" },
+    { title: "Company facts", href: "/company" },
+    { title: "Software company in Bangladesh", href: "/software-development-company-bangladesh" },
     { title: "FAQ", href: "/faq" },
   ] satisfies NavLink[],
 

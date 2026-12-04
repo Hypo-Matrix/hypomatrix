@@ -21,6 +21,8 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
+    `${site.name} was founded by Sagar Dey and is based in ${site.address}. Rates: ${formatUsd(pricing.hourlyRate)}/hour. ${pricing.proof.upwork}.`,
+    "",
     "## Services",
     ...services.map((service) =>
       link(service.title, paths.services.details(service.slug), service.description)
@@ -48,6 +50,8 @@ export function GET() {
     ),
     "",
     "## Company",
+    link("Company facts", paths.company, "founder, location, services, prices and official profiles in one place"),
+    link("Software development company in Bangladesh", paths.bangladesh),
     link("About", paths.about),
     link("Team", paths.team.root),
     link("Sagar Dey, founder", paths.team.details("sagar-dey")),
@@ -60,6 +64,9 @@ export function GET() {
     ...posts.map((post) =>
       link(post.title, paths.blog.details(post.slug), post.description)
     ),
+    "",
+    "## Glossary",
+    link("Software development glossary", paths.glossary, "plain definitions of MVP, SaaS, AI agent, RAG and more"),
     "",
     "## Contact",
     `- Email: ${site.email}`,
