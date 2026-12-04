@@ -1,3 +1,4 @@
+import { ClientMark } from "@/components/sections/client-logos";
 import BookLink from "@/components/site/book-link";
 import { LogoMark } from "@/components/site/logo";
 import VideoModal from "@/components/site/video-modal";
@@ -5,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { clients } from "@/content/testimonials";
 import paths from "@/router/paths";
-import Image from "next/image";
 import Link from "next/link";
 
 /** Staggered entrance, pure CSS so the hero needs no JavaScript to appear. */
@@ -107,12 +107,10 @@ const HomeHero = () => (
           <ul className="flex w-max animate-marquee items-center gap-16 hover:[animation-play-state:paused]">
             {[...clients, ...clients].map((client, index) => (
               <li key={`${client.name}-${index}`} className="shrink-0">
-                <Image
-                  src={client.logo}
-                  alt={index < clients.length ? client.name : ""}
-                  width={140}
-                  height={40}
-                  className="h-7 w-auto max-w-[140px] object-contain opacity-55 brightness-0 invert"
+                <ClientMark
+                  client={client}
+                  hidden={index >= clients.length}
+                  className="max-h-7 opacity-55"
                 />
               </li>
             ))}
