@@ -10,7 +10,7 @@ export const site = {
     "HypoMatrix is a software development agency. We design and build websites, web apps, mobile apps, desktop software and AI-powered products for startups and growing businesses.",
   footerNote:
     "HypoMatrix is a software development agency that designs and builds websites, mobile apps, desktop software and AI-powered products.",
-  ogImage: "/images/og-default.jpg",
+  ogImage: "/images/og-hypomatrix.jpg",
 
   email: "hypomatrix.contact@gmail.com",
   phone: "+880 1721-607559",
