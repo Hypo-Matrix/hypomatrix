@@ -53,12 +53,12 @@ export const testimonials: Testimonial[] = [
 
 /** Company logos in the "trusted by" grid. */
 export const clients: Client[] = [
-  { name: "Cofounderslab", logo: "/images/clients/cofounderslab.png" },
-  { name: "ZeeWork", logo: "/images/clients/zeework.png" },
-  { name: "Racklify", logo: "/images/clients/racklify.png" },
-  { name: "Advisor Network", logo: "/images/clients/advisor-network.png" },
-  { name: "Bizzzly", logo: "/images/clients/bizzzly.png" },
-  { name: "Goood Mail", logo: "/images/clients/goood-mail.png" },
+  { name: "Cofounderslab", logo: "/images/clients/cofounderslab-logo.png", ratio: 6.74 },
+  { name: "ZeeWork", logo: "/images/clients/zeework-logo.png", ratio: 5.72 },
+  { name: "Racklify", logo: "/images/clients/racklify-logo.png", ratio: 6.26 },
+  { name: "Advisor Network", logo: "/images/clients/advisor-network-logo.png", ratio: 7.73 },
+  { name: "Bizzzly", logo: "/images/clients/bizzzly-logo.png", ratio: 2.98 },
+  { name: "Goood Mail", logo: "/images/clients/goood-mail-logo.png", ratio: 5.78 },
   { name: "MirrorCut", logo: "/images/clients/mirrorcut.png", icon: "invert" },
   { name: "FounderUplift", logo: "/images/clients/founderuplift.svg", icon: "silhouette" },
   { name: "U-Center", logo: "/images/clients/ucenter.png", icon: "invert" },

@@ -5,40 +5,69 @@ import Image from "next/image";
 
 type Props = { title?: string };
 
+/**
+ * Every logo covers the same area, so a wide wordmark sits lower and a compact
+ * one taller, and none looks bigger than the rest.
+ */
+const AREA = { sm: 2600, lg: 3800 };
+const ICON = { sm: "size-6", lg: "size-7" };
+const NAME = { sm: "text-[15px]", lg: "text-[17px]" };
+
 /** One client logo in white; an icon-only logo gets the name beside it. */
 export const ClientMark = ({
   client,
   hidden,
+  size = "sm",
   className,
 }: {
   client: Client;
   /** Repeated copies in a scrolling row: hide from screen readers. */
   hidden?: boolean;
+  size?: "sm" | "lg";
   className?: string;
-}) =>
-  client.icon ? (
-    <span className={cn("flex items-center gap-2.5", className)} aria-hidden={hidden || undefined}>
-      <Image
-        src={client.logo}
-        alt=""
-        width={32}
-        height={32}
-        className={cn(
-          "size-7 object-contain",
-          client.icon === "invert" ? "grayscale invert" : "brightness-0 invert"
-        )}
-      />
-      <span className="font-sans text-base font-semibold tracking-tight text-white">{client.name}</span>
-    </span>
-  ) : (
+}) => {
+  if (client.icon)
+    return (
+      <span
+        className={cn("flex items-center gap-2.5", className)}
+        aria-hidden={hidden || undefined}
+      >
+        <Image
+          src={client.logo}
+          alt=""
+          width={32}
+          height={32}
+          className={cn(
+            ICON[size],
+            "object-contain",
+            client.icon === "invert" ? "grayscale invert" : "brightness-0 invert"
+          )}
+        />
+        <span
+          className={cn(
+            NAME[size],
+            "font-sans font-semibold leading-none tracking-tight text-white"
+          )}
+        >
+          {client.name}
+        </span>
+      </span>
+    );
+
+  const ratio = client.ratio ?? 4;
+  const height = Math.round(Math.sqrt(AREA[size] / ratio));
+  const width = Math.round(height * ratio);
+  return (
     <Image
       src={client.logo}
       alt={hidden ? "" : client.name}
-      width={160}
-      height={60}
-      className={cn("max-h-10 w-auto max-w-[130px] object-contain brightness-0 invert", className)}
+      width={width}
+      height={height}
+      style={{ width, maxWidth: "100%", height: "auto" }}
+      className={cn("object-contain brightness-0 invert", className)}
     />
   );
+};
 
 /** The dashed grid of company logos. */
 const ClientLogos = ({
@@ -55,6 +84,7 @@ const ClientLogos = ({
           >
             <ClientMark
               client={client}
+              size="lg"
               className="opacity-55 transition duration-300 hover:opacity-100"
             />
           </li>
