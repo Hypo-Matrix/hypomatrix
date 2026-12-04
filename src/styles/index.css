@@ -1,30 +1,13 @@
 @import "tailwindcss";
 @import "./calendly.css";
-@import "./colors.css";
+@import "./colors.css" layer(base);
 
 @plugin "tailwindcss-animate";
 @plugin "@tailwindcss/typography";
-@plugin "@designbycode/tailwindcss-text-stroke";
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -42,38 +25,30 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-warm: var(--warm);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
 
-  /* Font Families */
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 
-  /* Typography */
-  --text-heading-1: 80px;
-  --text-heading-2: 50px;
-  --text-heading-2--line-height: 60px;
-  --text-heading-3: 27px;
-  --text-heading-4: 24px;
-  --text-heading-5: 20px;
-  --text-heading-6: 16px;
-  --text-heading-6--line-height: 27px;
-  --text-heading-6--letter-spacing: 3%;
-
-  --text-body: 16px;
-  --text-body--line-height: 27px;
-  --text-body--letter-spacing: 3%;
-
-  /* Breakpoints */
-  --breakpoint-sm: 576px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 992px;
-  --breakpoint-xl: 1200px;
-  --breakpoint-2xl: 1400px;
-
-  /* Animation */
+  /* One short scale: display, title, subtitle, lead. */
+  --text-display: clamp(2.75rem, 6.4vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2.125rem, 4.2vw, 3.5rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.015em;
+  --text-subtitle: clamp(1.5rem, 2.2vw, 1.875rem);
+  --text-subtitle--line-height: 1.2;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   @keyframes accordion-down {
@@ -94,22 +69,272 @@
       height: 0;
     }
   }
+
+  --animate-marquee: marquee 32s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  --animate-marquee-reverse: marquee-reverse 32s linear infinite;
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
 }
 
 @utility container {
   margin-inline: auto;
-  @apply w-full px-3 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px];
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
 }
 
 @layer base {
   html {
-    @apply scroll-smooth;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-    @apply bg-background text-foreground font-body text-body scroll-smooth;
+    @apply bg-background text-foreground font-body text-base antialiased;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Italic accent words in headings: logo blue fading into warm. */
+  :is(h1, h2, h3, .font-heading) em {
+    background-image: linear-gradient(
+      100deg,
+      var(--accent-from),
+      var(--accent-to)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-inline-end: 0.06em;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Rich text from the content files (posts, careers, legal pages). */
+@utility prose-site {
+  --tw-prose-body: var(--muted-foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--brand);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--brand);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  max-width: none;
+
+  & :where(h1, h2, h3, h4) {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  & :where(h2) {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+  & :where(h3) {
+    font-size: 1.5rem;
+  }
+  & :where(h2 strong, h3 strong) {
+    font-weight: 400;
+  }
+  & :where(a) {
+    text-decoration-color: var(--brand);
+    text-underline-offset: 3px;
+  }
+  & :where(img) {
+    border-radius: var(--radius);
+  }
+}
+
+/* Team power tree: pulses of light travel down each line, forever. */
+:root {
+  --power-period: 2.8s;
+}
+
+@keyframes power-flow {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+/* A card flashes as a pulse reaches it, then settles back to neutral. */
+@keyframes power-hit {
+  0%,
+  100% {
+    transform: scale(1);
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  }
+  14% {
+    transform: scale(1.03);
+    border-color: rgb(62 129 254 / 0.85);
+    box-shadow:
+      0 0 0 1px rgb(62 129 254 / 0.4),
+      0 12px 40px -12px rgb(62 129 254 / 0.55);
+  }
+  60% {
+    transform: scale(1);
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* The photo ring lights up with the card. */
+@keyframes power-ring {
+  0%,
+  60%,
+  100% {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 3px rgb(255 255 255 / 0.12);
+  }
+  14% {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px rgb(62 129 254 / 0.9);
+  }
+}
+
+.power-line {
+  stroke-dasharray: 24 100;
+  stroke-dashoffset: 24;
+  animation: power-flow var(--power-period) cubic-bezier(0.45, 0, 0.25, 1)
+    infinite;
+}
+
+.power-card {
+  animation: power-hit var(--power-period) ease-in-out infinite;
+  animation-delay: var(--flash-delay, 0s);
+}
+
+.power-ring {
+  animation: power-ring var(--power-period) ease-in-out infinite;
+  animation-delay: var(--flash-delay, 0s);
+}
+
+.power-paused .power-line,
+.power-paused .power-card,
+.power-paused .power-ring {
+  animation-play-state: paused;
+}
+
+/* Background icons behind the team tree: they wander, breathe and glow. */
+@keyframes icon-wander {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(var(--tilt, 0deg));
+  }
+  25% {
+    transform: translate(var(--dx, 8px), calc(var(--dy, 10px) * -1))
+      rotate(calc(var(--tilt, 0deg) + 5deg));
+  }
+  50% {
+    transform: translate(
+        calc(var(--dx, 8px) * -0.5),
+        calc(var(--dy, 10px) * -1.6)
+      )
+      rotate(calc(var(--tilt, 0deg) - 3deg));
+  }
+  75% {
+    transform: translate(
+        calc(var(--dx, 8px) * -1),
+        calc(var(--dy, 10px) * -0.4)
+      )
+      rotate(calc(var(--tilt, 0deg) + 2deg));
+  }
+}
+
+@keyframes icon-breathe {
+  0%,
+  100% {
+    opacity: 0.1;
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.32;
+    filter: drop-shadow(0 0 10px currentColor);
+    transform: scale(1.08);
+  }
+}
+
+.icon-wander {
+  animation: icon-wander var(--wander, 16s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.icon-breathe {
+  animation: icon-breathe var(--breathe, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Follows the pointer a little; nearer icons move more. */
+.icon-parallax {
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--depth, 10px)),
+    calc(var(--my, 0) * var(--depth, 10px)),
+    0
+  );
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
