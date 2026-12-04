@@ -142,6 +142,19 @@
   }
 }
 
+/* The phone menu slides on the GPU with a native-feeling curve. */
+.mobile-drawer[data-state] {
+  will-change: transform;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+.mobile-drawer[data-state="open"] {
+  animation-duration: 380ms;
+}
+.mobile-drawer[data-state="closed"] {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

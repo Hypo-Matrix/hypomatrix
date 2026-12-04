@@ -30,7 +30,7 @@ const MobileNav = () => {
           <Menu />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="ink w-full border-l p-6 sm:max-w-sm">
+      <SheetContent side="right" className="mobile-drawer ink w-full border-l p-6 sm:max-w-sm">
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <nav className="mt-10 flex flex-col" aria-label="Mobile">
           {links.map((link) => (
