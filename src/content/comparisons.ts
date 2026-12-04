@@ -175,7 +175,7 @@ export const comparisons: Guide[] = [
       },
       {
         heading: "What we use and why",
-        html: `<p>HypoMatrix builds mobile apps with React Native, because most of our clients also have a web product built with React and TypeScript, and sharing one language across both saves time and money. A cross-platform app from us costs ${formatRange(projectPrice("mobile").min, projectPrice("mobile").max)}; see the <a href="/guides/app-development-cost">app development cost guide</a> or our <a href="/services/mobile-application">mobile app service</a>.</p>${cta}`,
+        html: `<p>HypoMatrix builds mobile apps with React Native. We build web apps with React, Next.js and TypeScript, so a product that needs both a web app and a mobile app shares one language and one team, which saves time and money. A cross-platform app from us costs ${formatRange(projectPrice("mobile").min, projectPrice("mobile").max)}; see the <a href="/guides/app-development-cost">app development cost guide</a> or our <a href="/services/mobile-application">mobile app service</a>.</p>${cta}`,
       },
     ],
     faqs: [
@@ -320,7 +320,7 @@ export const comparisons: Guide[] = [
 <li><strong>Hourly</strong> at ${rate} for small jobs and support.</li>
 <li><strong>Dedicated team</strong> at ${monthly} per developer a month for ongoing products.</li>
 </ul>
-<p>See every option on the <a href="/pricing">pricing page</a>.</p>${cta}`,
+<p>See every option on the <a href="/pricing">pricing page</a>. Before you ask anyone for a fixed price, fill in our free <a href="/resources/project-brief-template">project brief template</a>.</p>${cta}`,
       },
     ],
     faqs: [

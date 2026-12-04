@@ -83,7 +83,8 @@ export const guides: Guide[] = [
 <li><strong>Start on the web.</strong> One web app reaches desktop and mobile users without two app-store releases.</li>
 <li><strong>Use proven building blocks.</strong> Ready-made login, payments and email services cost far less than building them yourself.</li>
 <li><strong>Arrive with examples.</strong> Screenshots of products you like and a list of must-have features shorten scoping and reduce surprises.</li>
-</ul>`,
+</ul>
+<p>Our free <a href="/resources/mvp-checklist">MVP checklist</a> walks through every decision, and the <a href="/resources/project-brief-template">project brief template</a> helps you describe your idea to any agency.</p>`,
       },
       {
         heading: "What you get for the price",
@@ -209,7 +210,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "After the first version",
-        html: `<p>SaaS products keep growing. Most clients move to a dedicated team at ${formatUsd(pricing.hourlyRate * pricing.hoursPerMonth)} per developer per month after launch, so the same people who built the product keep improving it. More on our approach on the <a href="${service("saas")}">SaaS development page</a>.</p>${whyUs}${pricingLinks}`,
+        html: `<p>SaaS products keep growing. After launch you can keep the same people improving the product as a <a href="/hire/full-stack-developers">dedicated team</a> at ${formatUsd(pricing.hourlyRate * pricing.hoursPerMonth)} per developer per month. More on our approach on the <a href="${service("saas")}">SaaS development page</a>.</p>${whyUs}${pricingLinks}`,
       },
     ],
     faqs: [

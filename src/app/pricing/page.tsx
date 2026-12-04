@@ -96,7 +96,14 @@ const PricingPage = () => (
       />
       <PriceTable />
       <p className="mt-6 text-sm text-muted-foreground">
-        Want a range for your own idea?{" "}
+        Need developers for your own team? See{" "}
+        <Link
+          href={paths.hire.root}
+          className="underline underline-offset-4 hover:text-foreground"
+        >
+          hire developers
+        </Link>
+        . Want a range for your own idea?{" "}
         <Link
           href={paths.pricing.estimator}
           className="underline underline-offset-4 hover:text-foreground"

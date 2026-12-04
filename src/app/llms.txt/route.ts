@@ -1,5 +1,7 @@
 import { posts } from "@/content/blog";
 import { guides } from "@/content/guides";
+import { hirePages } from "@/content/hire";
+import { resources } from "@/content/resources";
 import { formatRange, formatUsd, pricing } from "@/content/pricing";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
@@ -33,6 +35,12 @@ export function GET() {
     "",
     "## Guides",
     ...guides.map((guide) => link(guide.title, paths.guides.details(guide.slug), guide.answer)),
+    "",
+    "## Hire developers",
+    ...hirePages.map((page) => link(page.title, paths.hire.details(page.slug), page.answer)),
+    "",
+    "## Free resources",
+    ...resources.map((resource) => link(resource.title, paths.resources.details(resource.slug), resource.summary)),
     "",
     "## Work",
     ...projects.map((project) =>
