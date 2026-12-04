@@ -6,12 +6,23 @@ import {
   projectPrice,
   type ProjectType,
 } from "./pricing";
+import { comparisons } from "./comparisons";
 import type { Faq } from "./types";
+
+export type ComparisonTable = {
+  /** First column heading, e.g. "What matters". */
+  label: string;
+  columns: string[];
+  rows: { label: string; values: string[] }[];
+};
 
 export type Guide = {
   slug: string;
-  /** Which confirmed price range the guide is about. */
-  project: ProjectType;
+  kind: "cost" | "comparison";
+  /** Cost guides: which confirmed price range the guide is about. */
+  project?: ProjectType;
+  /** Comparison guides: the side-by-side table. */
+  table?: ComparisonTable;
   title: string;
   seoTitle: string;
   seoDescription: string;
@@ -41,15 +52,17 @@ export const guides: Guide[] = [
   // ------------------------------------------------------------------
   {
     slug: "mvp-development-cost",
+    kind: "cost",
     project: "mvp",
     title: "How much does an MVP cost in 2026?",
     seoTitle: "MVP Development Cost in 2026: Real Prices",
     seoDescription: `An MVP at HypoMatrix costs ${range("mvp")}. See what drives the price, what you get at each budget, and how to keep the cost of your first version down.`,
-    answer: `An MVP built by HypoMatrix costs ${range("mvp")}. A simple first version with a few core screens sits near the low end; one with payments, several user roles or integrations sits near the top.`,
+    answer: `An MVP built by HypoMatrix costs ${range("mvp")} and takes ${projectPrice("mvp").timeline} from kick-off to launch. A simple first version with a few core screens sits near the low end; one with payments, several user roles or integrations sits near the top.`,
     sections: [
       {
         heading: "What an MVP costs at HypoMatrix",
         html: `<p>Our MVP projects cost <strong>${range("mvp")}</strong>. At our rate of ${rate} an hour, that is roughly <strong>${hours("mvp")} hours</strong> of design, development and testing. The range is wide because "MVP" covers anything from a clickable landing-page product to a working marketplace with payments.</p>
+<p>Most of our MVPs take <strong>${projectPrice("mvp").timeline}</strong> from kick-off to launch, depending on the same factors as the price.</p>
 <p>Every MVP we quote is a fixed-scope project: we agree the features and the price before we start, so the number you sign is the number you pay.</p>`,
       },
       {
@@ -83,6 +96,10 @@ export const guides: Guide[] = [
         answer: `At HypoMatrix an MVP costs ${range("mvp")}, depending on the number of features, user roles, payments and integrations.`,
       },
       {
+        question: "How long does it take to build an MVP?",
+        answer: `Most MVPs we build take ${projectPrice("mvp").timeline} from kick-off to launch.`,
+      },
+      {
         question: "Is the MVP price fixed?",
         answer:
           "Yes. We agree the scope and price before work starts. If you want to add features later, we quote them separately so the original price never changes silently.",
@@ -102,6 +119,7 @@ export const guides: Guide[] = [
   // ------------------------------------------------------------------
   {
     slug: "app-development-cost",
+    kind: "cost",
     project: "mobile",
     title: "How much does it cost to build an app in 2026?",
     seoTitle: "App Development Cost in 2026: iOS & Android",
@@ -158,6 +176,7 @@ export const guides: Guide[] = [
   // ------------------------------------------------------------------
   {
     slug: "saas-development-cost",
+    kind: "cost",
     project: "saas",
     title: "How much does it cost to build a SaaS product in 2026?",
     seoTitle: "SaaS Development Cost in 2026: Real Prices",
@@ -212,6 +231,7 @@ export const guides: Guide[] = [
   // ------------------------------------------------------------------
   {
     slug: "ai-app-development-cost",
+    kind: "cost",
     project: "ai",
     title: "How much does it cost to build an AI app or AI agent in 2026?",
     seoTitle: "AI App & AI Agent Development Cost in 2026",
@@ -257,6 +277,13 @@ export const guides: Guide[] = [
     ],
   },
 ];
+
+guides.push(...comparisons);
+
+export const costGuides = guides.filter((guide) => guide.kind === "cost");
+export const comparisonGuides = guides.filter(
+  (guide) => guide.kind === "comparison"
+);
 
 export const findGuide = (slug: string) =>
   guides.find((guide) => guide.slug === slug);

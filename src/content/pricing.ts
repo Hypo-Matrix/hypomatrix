@@ -16,6 +16,8 @@ export type ProjectPrice = {
   description: string;
   min: number;
   max: number;
+  /** Only where the owner has confirmed a typical timeline. */
+  timeline?: string;
   serviceSlug: string;
   guideSlug: string;
 };
@@ -44,6 +46,7 @@ export const pricing = {
         "A first version of a product with the core features, ready for real users.",
       min: 5000,
       max: 15000,
+      timeline: "6–12 weeks",
       serviceSlug: "mvp-development",
       guideSlug: "mvp-development-cost",
     },

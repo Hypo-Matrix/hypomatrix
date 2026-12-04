@@ -1,6 +1,6 @@
 import PageHero from "@/components/site/page-hero";
-import { Section } from "@/components/site/section";
-import { guides } from "@/content/guides";
+import { Section, SectionHeading } from "@/components/site/section";
+import { comparisonGuides, costGuides, type Guide } from "@/content/guides";
 import { formatRange, projectPrice } from "@/content/pricing";
 import { pageMetadata } from "@/lib/seo";
 import paths from "@/router/paths";
@@ -8,11 +8,38 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = pageMetadata({
-  title: "Software Development Cost Guides",
+  title: "Software Development Cost Guides & Comparisons",
   description:
-    "What it really costs to build an MVP, a mobile app, a SaaS product or an AI app, with real price ranges from HypoMatrix.",
+    "What it costs to build an MVP, app, SaaS or AI app, plus plain comparisons: agency vs freelancer, React Native vs Flutter, fixed price vs hourly.",
   path: paths.guides.root,
 });
+
+const GuideGrid = ({ guides }: { guides: Guide[] }) => (
+  <ul className="grid border-l border-t sm:grid-cols-2">
+    {guides.map((guide) => {
+      const project = guide.project ? projectPrice(guide.project) : undefined;
+      return (
+        <li key={guide.slug} className="border-b border-r">
+          <Link
+            href={paths.guides.details(guide.slug)}
+            className="group flex h-full flex-col gap-4 bg-background p-8 transition-colors hover:bg-accent"
+          >
+            <span className="flex items-start justify-between gap-6">
+              <span className="font-heading text-2xl">{guide.title}</span>
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
+            </span>
+            {project && (
+              <span className="font-heading text-xl">
+                {formatRange(project.min, project.max)}
+              </span>
+            )}
+            <span className="text-sm text-muted-foreground">{guide.answer}</span>
+          </Link>
+        </li>
+      );
+    })}
+  </ul>
+);
 
 const GuidesPage = () => (
   <>
@@ -27,30 +54,27 @@ const GuidesPage = () => (
     />
 
     <Section>
-      <ul className="grid border-l border-t sm:grid-cols-2">
-        {guides.map((guide) => {
-          const project = projectPrice(guide.project);
-          return (
-            <li key={guide.slug} className="border-b border-r">
-              <Link
-                href={paths.guides.details(guide.slug)}
-                className="group flex h-full flex-col gap-4 p-8 transition-colors hover:bg-accent"
-              >
-                <span className="flex items-start justify-between gap-6">
-                  <span className="font-heading text-2xl">{guide.title}</span>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-                </span>
-                <span className="font-heading text-xl">
-                  {formatRange(project.min, project.max)}
-                </span>
-                <span className="text-sm text-muted-foreground">
-                  {guide.answer}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <SectionHeading
+        eyebrow="Cost guides"
+        title={
+          <>
+            What it <em>costs</em>
+          </>
+        }
+      />
+      <GuideGrid guides={costGuides} />
+    </Section>
+
+    <Section className="bg-secondary/50">
+      <SectionHeading
+        eyebrow="Comparisons"
+        title={
+          <>
+            Choosing the right <em>option</em>
+          </>
+        }
+      />
+      <GuideGrid guides={comparisonGuides} />
     </Section>
   </>
 );

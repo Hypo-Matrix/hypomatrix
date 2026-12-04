@@ -1,13 +1,19 @@
 import PageHero from "@/components/site/page-hero";
 import Prose from "@/components/site/prose";
-import { Section } from "@/components/site/section";
+import BookLink from "@/components/site/book-link";
+import JsonLd from "@/components/site/json-ld";
+import { Section, SectionHeading } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
+import { formatRange, pricing } from "@/content/pricing";
 import { projects } from "@/content/projects";
+import { services } from "@/content/services";
+import { site } from "@/content/site";
 import { formatDate } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, organizationId, pageMetadata } from "@/lib/seo";
 import paths from "@/router/paths";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,6 +41,10 @@ export const generateMetadata = async ({ params }: Props) => {
 const ProjectPage = async ({ params }: Props) => {
   const project = find((await params).slug);
   if (!project) notFound();
+
+  const usedServices = services.filter((service) =>
+    service.relatedProjects.includes(project.slug)
+  );
 
   const facts = [
     { label: "Category", value: project.category },
@@ -112,6 +122,67 @@ const ProjectPage = async ({ params }: Props) => {
           </ul>
         )}
       </Section>
+
+      {usedServices.length > 0 && (
+        <Section className="bg-secondary/50">
+          <SectionHeading
+            eyebrow="Services behind this project"
+            title={
+              <>
+                Want something <em>similar</em>?
+              </>
+            }
+            action={<BookLink arrow>Talk to us</BookLink>}
+          />
+          <ul className="grid border-l border-t sm:grid-cols-2 lg:grid-cols-3">
+            {usedServices.map((service) => {
+              const price = pricing.projects.find(
+                (item) => item.serviceSlug === service.slug
+              );
+              return (
+                <li key={service.slug} className="border-b border-r bg-background">
+                  <div className="flex h-full flex-col gap-3 p-7">
+                    <service.icon className="size-5 text-brand" />
+                    <Link
+                      href={paths.services.details(service.slug)}
+                      className="mt-4 font-heading text-2xl underline-offset-4 hover:underline"
+                    >
+                      {service.title}
+                    </Link>
+                    <p className="text-sm text-muted-foreground">
+                      {service.description}
+                    </p>
+                    {price && (
+                      <Link
+                        href={paths.guides.details(price.guideSlug)}
+                        className="mt-auto inline-flex items-center gap-1 pt-3 text-sm underline-offset-4 hover:underline"
+                      >
+                        Typical cost {formatRange(price.min, price.max)}
+                        <ArrowUpRight className="size-3.5" />
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+      )}
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.description,
+          url: absoluteUrl(paths.works.details(project.slug)),
+          image: absoluteUrl(project.image),
+          genre: project.category,
+          keywords: project.tags?.join(", "),
+          ...(project.previewLink ? { sameAs: project.previewLink } : {}),
+          creator: { "@id": organizationId(), "@type": "Organization", name: site.name },
+        }}
+      />
     </>
   );
 };

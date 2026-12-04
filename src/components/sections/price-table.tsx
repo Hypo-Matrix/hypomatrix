@@ -44,6 +44,7 @@ export const PriceTable = () => (
               </Link>
               <span className="mt-1 block text-sm text-muted-foreground">
                 {project.description}
+                {project.timeline && ` Typically ${project.timeline}.`}
               </span>
             </th>
             <td className="px-4 py-5 align-top font-heading text-lg sm:whitespace-nowrap sm:px-6 sm:text-xl">

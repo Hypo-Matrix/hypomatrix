@@ -52,8 +52,9 @@ export const site = {
     { title: "Contact Us", href: "/contact" },
     { title: "Our Services", href: "/services" },
     { title: "Works", href: "/works" },
+    { title: "How we work", href: "/process" },
     { title: "Pricing", href: "/pricing" },
-    { title: "Cost guides", href: "/guides" },
+    { title: "Guides", href: "/guides" },
     { title: "FAQ", href: "/faq" },
   ] satisfies NavLink[],
 

@@ -60,9 +60,12 @@ function AccordionContent({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
+    // forceMount keeps closed answers in the HTML (hidden) so search engines
+    // and AI crawlers can read every answer, not just the open one.
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+      forceMount
+      className="overflow-hidden data-[state=closed]:hidden data-[state=open]:animate-accordion-down"
       {...props}
     >
       <div

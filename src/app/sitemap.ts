@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       paths.services.root,
       paths.team.root,
       paths.careers.root,
+      paths.process,
       paths.pricing.root,
       paths.pricing.estimator,
       paths.guides.root,

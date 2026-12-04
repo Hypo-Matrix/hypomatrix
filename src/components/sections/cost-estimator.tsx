@@ -96,7 +96,8 @@ const CostEstimator = () => {
         </p>
         <p className="mt-4 text-muted-foreground">
           {project.title}, {scopes.find((item) => item.id === scope)!.title.toLowerCase()} scope.
-          About {hours} hours at ${pricing.hourlyRate} an hour. Our full range
+          About {hours} hours at ${pricing.hourlyRate} an hour.
+          {project.timeline && ` Typical timeline: ${project.timeline}.`} Our full range
           for this kind of project is {formatRange(project.min, project.max)}.
         </p>
         <p className="mt-4 text-sm text-muted-foreground">

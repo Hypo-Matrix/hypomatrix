@@ -1,3 +1,4 @@
+import ComparisonTable from "@/components/sections/comparison-table";
 import { ScopeTable } from "@/components/sections/price-table";
 import BookLink from "@/components/site/book-link";
 import JsonLd from "@/components/site/json-ld";
@@ -51,9 +52,11 @@ const GuidePage = async ({ params }: Props) => {
   const guide = findGuide((await params).slug);
   if (!guide) notFound();
 
-  const project = projectPrice(guide.project);
+  const project = guide.project ? projectPrice(guide.project) : undefined;
   const url = absoluteUrl(paths.guides.details(guide.slug));
-  const others = guides.filter((item) => item.slug !== guide.slug);
+  const others = guides
+    .filter((item) => item.slug !== guide.slug && item.kind === guide.kind)
+    .slice(0, 3);
 
   return (
     <>
@@ -83,16 +86,32 @@ const GuidePage = async ({ params }: Props) => {
           <div className="min-w-0">
             <div className="rounded-2xl border p-7">
               <p className={label}>Short answer</p>
-              <p className="mt-3 font-heading text-2xl leading-snug">
-                {project.title}: {formatRange(project.min, project.max)}
-              </p>
+              {project && (
+                <p className="mt-3 font-heading text-2xl leading-snug">
+                  {project.title}: {formatRange(project.min, project.max)}
+                  {project.timeline && `, ${project.timeline}`}
+                </p>
+              )}
               <p className="mt-2 text-muted-foreground">{guide.answer}</p>
             </div>
 
-            <h2 className="mt-14 font-heading text-title">Price by scope</h2>
-            <div className="mt-6">
-              <ScopeTable project={project} />
-            </div>
+            {project && (
+              <>
+                <h2 className="mt-14 font-heading text-title">Price by scope</h2>
+                <div className="mt-6">
+                  <ScopeTable project={project} />
+                </div>
+              </>
+            )}
+
+            {guide.table && (
+              <>
+                <h2 className="mt-14 font-heading text-title">Side by side</h2>
+                <div className="mt-6">
+                  <ComparisonTable table={guide.table} />
+                </div>
+              </>
+            )}
 
             {guide.sections.map((section) => (
               <section key={section.heading} className="mt-14">
@@ -103,20 +122,40 @@ const GuidePage = async ({ params }: Props) => {
           </div>
 
           <aside className="ink h-fit rounded-2xl p-8 lg:sticky lg:top-24">
-            <p className={label}>Typical price</p>
-            <p className="mt-3 font-heading text-3xl">
-              {formatRange(project.min, project.max)}
-            </p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Fixed scope, agreed before work starts. ${pricing.hourlyRate}/hour
-              for smaller jobs.
-            </p>
+            {project ? (
+              <>
+                <p className={label}>Typical price</p>
+                <p className="mt-3 font-heading text-3xl">
+                  {formatRange(project.min, project.max)}
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Fixed scope, agreed before work starts. $
+                  {pricing.hourlyRate}/hour for smaller jobs.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className={label}>Talk it through</p>
+                <p className="mt-3 font-heading text-2xl">
+                  Not sure which fits your project?
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Book a free call and we will give you a straight answer.
+                </p>
+              </>
+            )}
             <div className="mt-7 flex flex-col gap-3">
-              <BookLink arrow>Get an exact quote</BookLink>
+              <BookLink arrow>
+                {project ? "Get an exact quote" : "Book a free call"}
+              </BookLink>
               <Button asChild variant="outline">
-                <Link href={paths.services.details(project.serviceSlug)}>
-                  About this service
-                </Link>
+                {project ? (
+                  <Link href={paths.services.details(project.serviceSlug)}>
+                    About this service
+                  </Link>
+                ) : (
+                  <Link href={paths.pricing.root}>See our prices</Link>
+                )}
               </Button>
             </div>
           </aside>
@@ -146,7 +185,10 @@ const GuidePage = async ({ params }: Props) => {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="More cost guides" title="Keep reading" />
+        <SectionHeading
+          eyebrow={guide.kind === "cost" ? "More cost guides" : "More comparisons"}
+          title="Keep reading"
+        />
         <ul className="grid border-l border-t sm:grid-cols-3">
           {others.map((other) => (
             <li key={other.slug} className="border-b border-r">
@@ -156,10 +198,12 @@ const GuidePage = async ({ params }: Props) => {
               >
                 <span className="font-heading text-xl">{other.title}</span>
                 <span className="text-sm text-muted-foreground">
-                  {formatRange(
-                    projectPrice(other.project).min,
-                    projectPrice(other.project).max
-                  )}
+                  {other.project
+                    ? formatRange(
+                        projectPrice(other.project).min,
+                        projectPrice(other.project).max
+                      )
+                    : other.answer}
                 </span>
               </Link>
             </li>
