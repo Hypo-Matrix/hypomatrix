@@ -20,8 +20,8 @@ const Logo = ({ className }: { className?: string }) => (
     className={cn("flex items-center gap-2.5", className)}
     aria-label={`${site.name} home`}
   >
-    <LogoMark className="text-brand" />
-    <span className="font-heading text-[26px] leading-none">{site.name}</span>
+    <LogoMark className="size-5 text-brand sm:size-6" />
+    <span className="font-heading text-[22px] leading-none sm:text-[26px]">{site.name}</span>
   </Link>
 );
 

@@ -10,3 +10,23 @@
     }
   }
 }
+
+/* No page scrollbar behind the open pop-up. */
+html:has(.calendly-overlay) {
+  overflow: hidden;
+}
+
+/* On tablets and up, Calendly is drawn at 80% so its two-column view fits the
+   pop-up without a scrollbar; on phones it stays full size and full screen. */
+@media (min-width: 768px) {
+  .calendly-overlay .calendly-popup-content {
+    overflow: hidden !important;
+
+    iframe {
+      width: 125% !important;
+      height: 125% !important;
+      transform: scale(0.8);
+      transform-origin: 0 0;
+    }
+  }
+}
