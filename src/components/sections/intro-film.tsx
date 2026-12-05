@@ -76,11 +76,11 @@ const IntroFilm = () => {
           <div className="relative isolate flex items-center px-6 py-10 sm:px-10 lg:py-12 lg:pl-12 lg:pr-4">
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_50%,rgb(62_129_254/0.28),rgb(62_129_254/0.08)_55%,transparent_80%)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_50%,rgb(62_129_254/0.14),rgb(62_129_254/0.04)_55%,transparent_80%)]"
             />
             <div className="flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-8">
-              <span className="flex size-20 shrink-0 items-center justify-center rounded-[1.4rem] border border-white/15 bg-white/[0.07] shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_20px_50px_-20px_rgb(62_129_254/0.8)] backdrop-blur-md sm:size-24">
-                <LogoMark className="size-10 text-brand sm:size-12" />
+              <span className="flex size-20 shrink-0 items-center justify-center rounded-[1.4rem] border border-white/[0.08] bg-white/[0.03] shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_20px_50px_-24px_rgb(62_129_254/0.35)] backdrop-blur-md sm:size-24">
+                <LogoMark className="size-10 text-brand/85 sm:size-12" />
               </span>
               <div className="max-w-md">
                 <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
