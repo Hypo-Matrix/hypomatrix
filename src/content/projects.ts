@@ -277,7 +277,7 @@ export const projects: Project[] = [
     ],
     description:
       "A startup ecosystem where founders validate ideas with AI-powered market insights and customer feedback, and connect with investors.",
-    image: "/images/works/founderuplift.jpg",
+    image: "/images/works/founderuplift-2026.jpg",
     previewLink: "https://founderuplift.com",
     tags: ["AI", "Startups", "Marketplace"],
     featured: true,
