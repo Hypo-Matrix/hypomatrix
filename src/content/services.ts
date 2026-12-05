@@ -45,7 +45,7 @@ export const services: Service[] = [
     content: `
 <h2>AI that does a real job inside your product</h2>
 <p>Most AI projects fail for the same reason: the model is impressive in a demo, but nobody can rely on it inside a real workflow. We start from the job instead. What should the AI do, for whom, how often, and how will people check its work? Then we choose the models, prompts and tools that do that job reliably, at a cost that makes sense.</p>
-<p>We build AI products ourselves, so we know where they break. <a href="/works/mirrorcut">MirrorCut</a> is an AI video editor whose agent cuts, captions and adds motion graphics to a creator's recordings, and <a href="/works/upfounder-builder">Upfounder Builder</a> turns a plain description into a working web app. The lessons from running them in production go into every client project.</p>
+<p>We build AI products ourselves, so we know where they break. <a href="/works/mirrorcut">MirrorCut</a> is an AI video editor whose agent cuts, captions and adds motion graphics to a creator's recordings, and <a href="/works/ai-app-builder">an AI app builder</a> we engineer turns a plain description into a working web app. The lessons from running them in production go into every client project.</p>
 
 <h2>What we build</h2>
 <ul>
@@ -124,7 +124,7 @@ export const services: Service[] = [
           "We agree what data the AI may use, where it is processed and how long it is kept. Sensitive fields can be masked before they reach a model, and your data is not used to train third-party models without your permission.",
       },
     ],
-    relatedProjects: ["mirrorcut", "upfounder-builder"],
+    relatedProjects: ["mirrorcut", "ai-app-builder"],
   },
 
   // ----------------------------------------------------------------------
@@ -138,7 +138,7 @@ export const services: Service[] = [
     seoDescription:
       "HypoMatrix designs and builds SaaS products end to end: multi-tenant architecture, subscriptions and billing, dashboards, integrations and ongoing development.",
     icon: Layers,
-    image: "/images/works/upfounder.png",
+    image: "/images/works/founderuplift-2026.jpg",
     intro:
       "We design, build and grow software-as-a-service products, from the first paying customer to the thousandth.",
     audience: [
@@ -159,7 +159,7 @@ export const services: Service[] = [
 
 <h2>Built to grow with you</h2>
 <p>We choose proven, well-supported technology and keep the architecture as simple as your product allows. That keeps it fast to change while you are still learning what customers want, and ready to scale once they arrive. Automated tests, monitoring and regular releases come as standard, so new features don't break old ones.</p>
-<p>We have built and run SaaS platforms of our own, including <a href="/works/upfounder">Upfounder</a>, a network where founders hold each other accountable, and <a href="/works/mirrorcut">MirrorCut</a>, a subscription AI video editor.</p>
+<p>We have built and run SaaS platforms, including <a href="/works/founder-accountability-network">a network where founders hold each other accountable</a> and <a href="/works/mirrorcut">MirrorCut</a>, a subscription AI video editor.</p>
 
 <h2>From launch to long-term partner</h2>
 <p>Most SaaS products are never finished. After launch we can stay on as your product team, shipping improvements every week, or hand over to your own engineers with documentation and a clean codebase.</p>
@@ -226,7 +226,7 @@ export const services: Service[] = [
           "Yes. We start with a short review of the codebase and infrastructure, fix what is risky, and then continue development with your team or on our own.",
       },
     ],
-    relatedProjects: ["upfounder", "mirrorcut"],
+    relatedProjects: ["founder-accountability-network", "mirrorcut"],
   },
 
   // ----------------------------------------------------------------------
@@ -240,7 +240,7 @@ export const services: Service[] = [
     seoDescription:
       "HypoMatrix builds MVPs for startups and founders: product scoping, design and development of a focused first version, launched in weeks and ready to grow.",
     icon: Rocket,
-    image: "/images/works/upfounder-builder.png",
+    image: "/images/works/sportinerd.jpg",
     intro:
       "We help founders turn an idea into a working first product, launched to real users fast and built so it can grow.",
     audience: [
@@ -262,7 +262,7 @@ export const services: Service[] = [
 </ul>
 
 <h2>Built by people who launch their own products</h2>
-<p>We launch products of our own and know the pressure of a first release. <a href="/works/upfounder-builder">Upfounder Builder</a>, which turns a description into a working web app, started as a focused first version and grew from there.</p>
+<p>We launch products of our own and know the pressure of a first release. <a href="/works/ai-app-builder">The AI app builder</a> we engineer, which turns a description into a working web app, started as a focused first version and grew from there.</p>
 
 <h2>After the MVP</h2>
 <p>Once your first users are in, we help you read what they do, decide what to build next, and keep shipping, as your product team or alongside your own developers.</p>
@@ -319,7 +319,7 @@ export const services: Service[] = [
           "Yes. We help you measure what users do, plan the next version and keep shipping, either as your product team or alongside your own developers.",
       },
     ],
-    relatedProjects: ["upfounder-builder", "upfounder"],
+    relatedProjects: ["ai-app-builder", "founder-accountability-network"],
   },
 
   // ----------------------------------------------------------------------
@@ -413,7 +413,7 @@ export const services: Service[] = [
           "We set up fast, reliable hosting in your name and can look after updates, backups and small changes every month.",
       },
     ],
-    relatedProjects: ["upfounder"],
+    relatedProjects: ["founder-accountability-network"],
   },
 
   // ----------------------------------------------------------------------

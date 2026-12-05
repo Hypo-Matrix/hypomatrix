@@ -53,12 +53,13 @@ export const testimonials: Testimonial[] = [
 
 /** Company logos in the "trusted by" grid. */
 export const clients: Client[] = [
-  { name: "Cofounderslab", logo: "/images/clients/cofounderslab-logo.png", ratio: 6.74 },
-  { name: "ZeeWork", logo: "/images/clients/zeework-logo.png", ratio: 5.72 },
-  { name: "Racklify", logo: "/images/clients/racklify-logo.png", ratio: 6.26 },
-  { name: "Advisor Network", logo: "/images/clients/advisor-network-logo.png", ratio: 7.73 },
-  { name: "Bizzzly", logo: "/images/clients/bizzzly-logo.png", ratio: 2.98 },
-  { name: "Goood Mail", logo: "/images/clients/goood-mail-logo.png", ratio: 5.78 },
+  { name: "Cofounderslab", logo: "/images/clients/cofounderslab-logo.png", ratio: 6.74, density: 0.24 },
+  { name: "Rivelio", logo: "/images/clients/rivelio.svg", ratio: 2.73, density: 0.21 },
+  { name: "ZeeWork", logo: "/images/clients/zeework-logo.png", ratio: 5.72, density: 0.47 },
+  { name: "Racklify", logo: "/images/clients/racklify-logo.png", ratio: 6.26, density: 0.42 },
+  { name: "Advisor Network", logo: "/images/clients/advisor-network-logo.png", ratio: 7.73, density: 0.33 },
+  { name: "Bizzzly", logo: "/images/clients/bizzzly-logo.png", ratio: 2.98, density: 0.39 },
+  { name: "Goood Mail", logo: "/images/clients/goood-mail.svg", ratio: 6.51, density: 0.33 },
   { name: "MirrorCut", logo: "/images/clients/mirrorcut.png", icon: "invert" },
   { name: "FounderUplift", logo: "/images/clients/founderuplift.svg", icon: "silhouette" },
   { name: "U-Center", logo: "/images/clients/ucenter.png", icon: "invert" },

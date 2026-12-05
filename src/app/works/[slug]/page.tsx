@@ -1,6 +1,7 @@
 import BookLink from "@/components/site/book-link";
 import JsonLd from "@/components/site/json-ld";
 import PageHero from "@/components/site/page-hero";
+import Stats from "@/components/sections/stats";
 import ProjectCover from "@/components/site/project-cover";
 import Prose from "@/components/site/prose";
 import { Section, SectionHeading } from "@/components/site/section";
@@ -91,6 +92,11 @@ const ProjectPage = async ({ params }: Props) => {
             </a>
           </Button>
         )}
+        {project.confidential && (
+          <BookLink size="lg" arrow>
+            Ask for a private walkthrough
+          </BookLink>
+        )}
       </PageHero>
 
       <Section>
@@ -104,6 +110,7 @@ const ProjectPage = async ({ params }: Props) => {
           }
           sizes="(min-width: 1240px) 1180px, 100vw"
         />
+        {project.stats && <Stats items={project.stats} className="mt-10" />}
         <div className="mt-16 grid gap-12 lg:grid-cols-[18rem_1fr] lg:gap-20">
           <dl className="h-fit border-t">
             {facts.map((fact) => (

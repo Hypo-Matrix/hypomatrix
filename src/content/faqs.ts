@@ -114,7 +114,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What has HypoMatrix built?",
         answer:
-          "Our work includes MirrorCut, an AI video editor; Upfounder Builder, which turns a description into a working web app; and Upfounder, a network that keeps founders accountable. See them on our works page.",
+          "Our work includes MirrorCut, an AI video editor; Rivelio, Italy's search engine for public-sector job calls; Sportinerd, a sports platform with live scores and fantasy football; and FounderUplift, a startup launch and validation platform. Some client work is under NDA; see it all on our works page.",
       },
       {
         question: "Does HypoMatrix work with startups?",

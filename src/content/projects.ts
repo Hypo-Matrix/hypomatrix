@@ -66,165 +66,6 @@ export const projects: Project[] = [
 `,
   },
   {
-    slug: "upfounder-builder",
-    title: "Upfounder Builder",
-    category: "AI app builder",
-    industry: "AI & developer tools",
-    role: "Product engineering: builder engine, AI engine and infrastructure",
-    period: "2025 – present",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Python",
-      "Serverless functions",
-      "Docker",
-      "CI/CD",
-    ],
-    icon: Rocket,
-    description:
-      "Describe what you want and Upfounder Builder builds a real web app you can refine, preview and publish, with no setup and no boilerplate.",
-    image: "/images/works/upfounder-builder.png",
-    previewLink: "https://builder.upfounder.co",
-    tags: ["AI app builder", "Web app"],
-    featured: true,
-    content: `
-<p>Upfounder Builder turns an idea into a working app. You describe it once, and it builds a real web app you can keep refining in the same chat, preview as you go and publish when it is ready.</p>
-<h3>What we built</h3>
-<ul>
-  <li><strong>The builder front-end engine</strong>: the chat, live preview and editor</li>
-  <li><strong>The core engine</strong> that turns a description into a working project</li>
-  <li><strong>A Python AI engine</strong> with automated tests, and serverless functions for publishing</li>
-  <li><strong>A shared sign-in service</strong> used across the Upfounder products</li>
-</ul>
-`,
-  },
-  {
-    slug: "cofounderslab",
-    title: "CoFoundersLab",
-    category: "Startup community",
-    client: "CoFoundersLab",
-    industry: "Startups & entrepreneurship",
-    role: "Full product engineering: web, back end, mobile and admin",
-    period: "2023 – present",
-    stack: [
-      "Next.js",
-      "NestJS",
-      "TypeScript",
-      "React Native",
-      "Strapi",
-      "Docker",
-      "CI/CD",
-    ],
-    description:
-      "The startup community to start, grow and fund a business: founders find co-founders, advice and funding. We build and run the platform end to end.",
-    image: "/images/works/cofounderslab.jpg",
-    previewLink: "https://cofounderslab.com",
-    tags: ["Community", "Matching", "Web & mobile"],
-    featured: true,
-    content: `
-<p>CoFoundersLab is one of the largest startup communities online: a place to start, grow and fund a business, find a co-founder and get the right advice. HypoMatrix is its engineering team, building and running the platform across web, back end, mobile and internal tools.</p>
-<h3>What we built</h3>
-<ul>
-  <li><strong>The main web platform</strong>: profiles, co-founder matching, community and messaging, rebuilt on Next.js</li>
-  <li><strong>A shared back end</strong> in NestJS that also powers the Upfounder network, with automated tests, Docker and continuous deployment</li>
-  <li><strong>CFL School</strong>: courses and learning for founders</li>
-  <li><strong>An advisory board platform</strong>, with its own dashboard and back end</li>
-  <li><strong>Launch</strong>: a mobile app and real-time chat for founders, plus a dedicated community chat for female founders</li>
-  <li><strong>Admin tools and a content system</strong> (Strapi) so the team can run the community day to day</li>
-</ul>
-<h3>Scale of the work</h3>
-<p>The platform's main repositories hold thousands of commits from more than ten engineers since 2023, and the work continues today.</p>
-`,
-  },
-  {
-    slug: "u-center",
-    title: "U-Center",
-    category: "Community & affiliate platform",
-    client: "U-Center",
-    industry: "Community & fintech",
-    role: "Full product engineering: platform, back end, admin and support tools",
-    period: "2026 – present",
-    stack: [
-      "Next.js",
-      "NestJS",
-      "Prisma",
-      "PostgreSQL",
-      "Docker",
-      "CI/CD",
-      "Crypto payments",
-    ],
-    description:
-      "The learning home of the U-TOPIA ecosystem: a membership community with an affiliate hub, referral rewards, commission tracking, crypto checkout and withdrawals.",
-    image: "/images/works/ucenter.jpg",
-    previewLink: "https://www.u.center",
-    tags: ["Community", "Affiliate", "Payments"],
-    featured: true,
-    content: `
-<p>U-Center is the learning home of the U-TOPIA ecosystem: a membership community combined with an affiliate hub. Members join on a tier, learn and collaborate inside the community, and earn rewards through an ambassador and referral programme.</p>
-<h3>What we built</h3>
-<ul>
-  <li><strong>The member platform</strong>: landing and membership tiers, sign-up and secure password recovery, community and messaging</li>
-  <li><strong>The affiliate hub</strong>: referral links, multi-level commission tracking and an ambassador rewards programme</li>
-  <li><strong>Payments</strong>: checkout with crypto payments and webhooks from an institutional custody provider, plus withdrawal requests and processing</li>
-  <li><strong>Admin and support</strong>: an admin dashboard, a support-ticket system and a coworking module</li>
-  <li><strong>Release discipline</strong>: separate dev, staging and production environments, a test harness for payments, automated security tooling and continuous deployment</li>
-</ul>
-`,
-  },
-  {
-    slug: "gooodmail",
-    title: "Goood Mail",
-    category: "Email marketing SaaS",
-    client: "Goood Mail",
-    industry: "Marketing technology",
-    role: "Web app and back end",
-    period: "2025 – 2026",
-    stack: ["Next.js", "NestJS", "TypeScript", "Docker", "Automated tests"],
-    description:
-      "An all-in-one email marketing and automation platform: campaigns, transactional email, contact lists and smart automation.",
-    image: "/images/works/gooodmail.jpg",
-    previewLink: "https://www.gooodmail.com",
-    tags: ["SaaS", "Email", "Automation"],
-    featured: true,
-    content: `
-<p>Goood Mail is an email marketing and automation platform for businesses: design and send campaigns, deliver transactional email, manage contact lists and automate follow-ups.</p>
-<h3>What we built</h3>
-<ul>
-  <li><strong>The web app</strong> in Next.js: campaign management, an email builder, contacts, templates and reporting dashboards</li>
-  <li><strong>The back end</strong> in NestJS: sending, lists, automation and analytics, with Docker, deployment configuration and automated tests</li>
-</ul>
-<p>The web app alone took several hundred commits, most of them from one of our senior engineers.</p>
-`,
-  },
-  {
-    slug: "zeework",
-    title: "ZeeWork",
-    category: "Freelance marketplace",
-    client: "ZeeWork",
-    industry: "Future of work",
-    role: "Marketplace, time-tracking app, back end and dashboards",
-    period: "2024 – 2026",
-    stack: ["React", "Next.js", "Node.js", "NestJS", "TypeScript", "Docker"],
-    image: "/images/works/zeework.jpg",
-    previewLink: "https://www.zeework.co",
-    description:
-      "A marketplace connecting freelancers and clients, with project bidding, messaging, secure payments and a time-tracking app for billable hours.",
-    tags: ["Marketplace", "Payments", "Time tracking"],
-    featured: true,
-    content: `
-<p>ZeeWork connects talented freelancers with clients and streamlines how they work together, from the first brief to the final payment.</p>
-<h3>What we built</h3>
-<ul>
-  <li><strong>The marketplace</strong>: browse freelance services, post a project and receive competitive bids</li>
-  <li><strong>Collaboration</strong>: messaging between clients and freelancers inside the platform</li>
-  <li><strong>Payments</strong>: secure payment processing for freelance work</li>
-  <li><strong>A time-tracking app</strong> with its own back end, so hourly work is recorded and billed accurately</li>
-  <li><strong>Dashboards</strong> for clients, freelancers and the ZeeWork team, rebuilt in a second version in 2026</li>
-</ul>
-<p>The web front end and back end hold more than 3,500 commits between them.</p>
-`,
-  },
-  {
     slug: "sportinerd",
     title: "Sportinerd",
     category: "Sports data & fantasy",
@@ -262,7 +103,7 @@ export const projects: Project[] = [
   {
     slug: "founderuplift",
     title: "FounderUplift",
-    category: "AI startup validation",
+    category: "Startup launch & validation",
     industry: "Startups & AI",
     role: "Website, back end, admin dashboard and AI research engine",
     period: "2025 – present",
@@ -276,40 +117,221 @@ export const projects: Project[] = [
       "Docker",
     ],
     description:
-      "A startup ecosystem where founders validate ideas with AI-powered market insights and customer feedback, and connect with investors.",
+      "A startup launch and validation platform: founders list their products, get featured on social media, and test new ideas with an AI research report and feedback from founders and investors.",
     image: "/images/works/founderuplift-2026.jpg",
     previewLink: "https://founderuplift.com",
-    tags: ["AI", "Startups", "Marketplace"],
+    tags: ["AI", "Startups", "Launch platform"],
     featured: true,
     content: `
-<p>FounderUplift helps founders validate an idea before they build it. It combines AI-powered market insights and real customer feedback, helps founders become investor-ready, and lets investors discover promising startups.</p>
+<p>FounderUplift helps founders launch a product, get it seen and find out whether the next idea is worth building. A launched product gets its own page, a place in a public directory and in the trending tab, and can be featured in a Collaboration Spotlight on X, LinkedIn and Instagram. A new idea gets an AI market research report and upvotes and comments from founders and investors, before any code is written.</p>
 <h3>What we built</h3>
 <ul>
-  <li><strong>The public website</strong> in Next.js, including idea exploration and the validation flow</li>
+  <li><strong>The public website</strong> in Next.js: product pages, the products directory, trending, idea listings and the validation flow</li>
+  <li><strong>Launch and promotion tools</strong>: share and click tracking for every listing, verified founder profiles and direct messages to founders and investors</li>
+  <li><strong>An AI research engine</strong> in Python that gathers and analyses market signals for each idea</li>
+  <li><strong>Pitch decks</strong> built from a validated idea</li>
   <li><strong>The API</strong> in NestJS with Drizzle ORM, the single gateway to the database</li>
   <li><strong>An internal admin dashboard</strong> in React</li>
-  <li><strong>An AI research engine</strong> in Python that gathers and analyses market signals for each idea</li>
   <li><strong>A monorepo</strong> (Turborepo) with shared validation schemas, so the website, dashboard and API always agree on the data</li>
 </ul>
+`
+  },
+  {
+    slug: "ai-app-builder",
+    title: "AI app builder",
+    category: "AI app builder",
+    confidential: true,
+    industry: "AI & developer tools",
+    role: "Product engineering: builder engine, AI engine and infrastructure",
+    period: "2025 – present",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "Serverless functions",
+      "Docker",
+      "CI/CD",
+    ],
+    icon: Rocket,
+    stats: [{ value: "1,000+", label: "Websites built a month" }],
+    description:
+      "Describe what you want and it builds a real web app you can refine, preview and publish, with no setup and no boilerplate.",
+    image: "/images/works/locked/ai-app-builder.jpg",
+    tags: ["AI app builder", "Web app"],
+    featured: true,
+    content: `
+<p>An AI app builder that turns an idea into a working app. The user describes it once, and it builds a real web app they can keep refining in the same chat, preview as they go and publish when it is ready.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The builder front end</strong>: the chat, the live preview and the editor</li>
+  <li><strong>The core engine</strong> that turns a description into a working project</li>
+  <li><strong>A Python AI engine</strong> with automated tests</li>
+  <li><strong>Serverless functions</strong> that publish each app</li>
+  <li><strong>A shared sign-in service</strong> used across the client's family of products</li>
+</ul>
+<h3>Our contribution</h3>
+<p>Product engineering from the first version on: architecture, the builder and AI engines, infrastructure and releases.</p>
 `,
   },
   {
-    slug: "upfounder",
-    title: "Upfounder",
+    slug: "startup-community-platform",
+    title: "Startup community platform",
+    category: "Startup community",
+    confidential: true,
+    industry: "Startups & entrepreneurship",
+    role: "Full product engineering: web, back end, mobile and admin",
+    period: "2023 – present",
+    stack: [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "React Native",
+      "Strapi",
+      "Docker",
+      "CI/CD",
+    ],
+    stats: [{ value: "950K+", label: "Users" }],
+    description:
+      "One of the largest startup communities online, where founders find co-founders, advice and funding. We build and run the platform end to end.",
+    image: "/images/works/locked/startup-community-platform.jpg",
+    tags: ["Community", "Matching", "Web & mobile"],
+    featured: true,
+    content: `
+<p>One of the largest startup communities online: a place to start, grow and fund a business, find a co-founder and get the right advice. HypoMatrix is its engineering team, building and running the platform across web, back end, mobile and internal tools.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The main web platform</strong>: profiles, co-founder matching, community and messaging, rebuilt on Next.js</li>
+  <li><strong>A shared back end</strong> in NestJS that also powers a sister founder network, with automated tests, Docker and continuous deployment</li>
+  <li><strong>A school for founders</strong>: courses and learning</li>
+  <li><strong>An advisory board platform</strong>, with its own dashboard and back end</li>
+  <li><strong>A mobile app and real-time chat</strong> for founders, plus a dedicated community chat for female founders</li>
+  <li><strong>Admin tools and a content system</strong> (Strapi) so the team can run the community day to day</li>
+</ul>
+<h3>Our contribution</h3>
+<p>We are the platform's engineering team. Its main repositories hold thousands of commits from more than ten of our engineers since 2023, and the work continues today.</p>
+`,
+  },
+  {
+    slug: "membership-affiliate-platform",
+    title: "Membership & affiliate platform",
+    category: "Community & affiliate platform",
+    confidential: true,
+    industry: "Community & fintech",
+    role: "Full product engineering: platform, back end, admin and support tools",
+    period: "2026 – present",
+    stack: [
+      "Next.js",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "CI/CD",
+      "Crypto payments",
+    ],
+    stats: [{ value: "$3M+", label: "In sales" }],
+    description:
+      "A membership community with an affiliate hub: referral rewards, commission tracking, crypto checkout and withdrawals.",
+    image: "/images/works/locked/membership-affiliate-platform.jpg",
+    tags: ["Community", "Affiliate", "Payments"],
+    featured: true,
+    content: `
+<p>The learning home of a wider membership ecosystem: a community combined with an affiliate hub. Members join on a tier, learn and collaborate inside the community, and earn rewards through an ambassador and referral programme.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The member platform</strong>: landing and membership tiers, sign-up and secure password recovery, community and messaging</li>
+  <li><strong>The affiliate hub</strong>: referral links, multi-level commission tracking and an ambassador rewards programme</li>
+  <li><strong>Payments</strong>: checkout with crypto payments and webhooks from an institutional custody provider, plus withdrawal requests and processing</li>
+  <li><strong>Admin and support</strong>: an admin dashboard, a support-ticket system and a coworking module</li>
+</ul>
+<h3>Our contribution</h3>
+<p>Full product engineering, with release discipline built in: separate dev, staging and production environments, a test harness for payments, automated security tooling and continuous deployment.</p>
+`,
+  },
+  {
+    slug: "email-marketing-saas",
+    title: "Email marketing SaaS",
+    category: "Email marketing SaaS",
+    confidential: true,
+    industry: "Marketing technology",
+    role: "Web app and back end",
+    period: "2025 – 2026",
+    stack: ["Next.js", "NestJS", "TypeScript", "Docker", "Automated tests"],
+    description:
+      "An all-in-one email marketing and automation platform: campaigns, transactional email, contact lists and smart automation.",
+    image: "/images/works/locked/email-marketing-saas.jpg",
+    tags: ["SaaS", "Email", "Automation"],
+    featured: true,
+    content: `
+<p>An email marketing and automation platform for businesses: design and send campaigns, deliver transactional email, manage contact lists and automate follow-ups.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The web app</strong> in Next.js: campaign management, an email builder, contacts, templates and reporting dashboards</li>
+  <li><strong>The back end</strong> in NestJS: sending, lists, automation and analytics</li>
+  <li><strong>Delivery</strong>: Docker, deployment configuration and automated tests</li>
+</ul>
+<h3>Our contribution</h3>
+<p>We built the web app and the back end. The web app alone took several hundred commits, most of them from one of our senior engineers.</p>
+`,
+  },
+  {
+    slug: "freelance-marketplace",
+    title: "Freelance marketplace",
+    category: "Freelance marketplace",
+    confidential: true,
+    industry: "Future of work",
+    role: "Marketplace, desktop timer app, back ends and dashboards",
+    period: "2024 – 2026",
+    stack: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "TypeScript",
+      "Electron",
+      "Docker",
+    ],
+    image: "/images/works/locked/freelance-marketplace.jpg",
+    stats: [
+      { value: "1,000+", label: "Freelancers" },
+      { value: "$20K", label: "MRR" },
+    ],
+    description:
+      "A marketplace connecting freelancers and clients, with project bidding, messaging, secure payments and a desktop timer app for billable hours.",
+    tags: ["Marketplace", "Payments", "Desktop app"],
+    featured: true,
+    content: `
+<p>A marketplace that connects freelancers with clients and streamlines how they work together, from the first brief to the final payment.</p>
+<h3>What we built</h3>
+<ul>
+  <li><strong>The marketplace</strong>: browse freelance services, post a project and receive competitive bids</li>
+  <li><strong>Collaboration</strong>: messaging between clients and freelancers inside the platform</li>
+  <li><strong>Payments</strong>: secure payment processing for freelance work</li>
+  <li><strong>A desktop timer app</strong> (Electron) for macOS and Linux: freelancers sign in, pick a contract, start the timer and log what they worked on, with work screenshots, weekly hour limits and automatic updates</li>
+  <li><strong>The timer back end</strong> that records every tracked hour, so hourly work is billed accurately</li>
+  <li><strong>Dashboards</strong> for clients, freelancers and the operations team, rebuilt in a second version in 2026</li>
+</ul>
+<h3>Our contribution</h3>
+<p>We built the web front end, the back end, and the desktop timer app with its own back end. The web front end and back end alone hold more than 3,500 commits.</p>
+`,
+  },
+  {
+    slug: "founder-accountability-network",
+    title: "Founder accountability network",
     category: "Founder network",
+    confidential: true,
     industry: "Startups & entrepreneurship",
     role: "Product engineering: web app, back end, dashboard and media services",
     period: "2025 – present",
     stack: ["Next.js", "NestJS", "TypeScript", "Docker", "CI/CD"],
     icon: Mail,
+    stats: [{ value: "800K+", label: "Users" }],
     description:
       "A network where founders hold each other accountable: goal tracking, weekly live sessions, expert advice and investor sessions in one place.",
-    image: "/images/works/upfounder.png",
-    previewLink: "https://upfounder.co",
+    image: "/images/works/locked/founder-accountability-network.jpg",
     tags: ["Community", "Web platform"],
     content: `
-<p>Upfounder is an entrepreneurial network where like-minded founders connect, meet and collaborate, and hold each other accountable for what they set out to do.</p>
-<h3>Everything a founder needs to stay on track</h3>
+<p>An entrepreneurial network where like-minded founders connect, meet and collaborate, and hold each other accountable for what they set out to do.</p>
+<h3>What founders get</h3>
 <ul>
   <li>Accountability with other founders</li>
   <li>Goal tracking</li>
@@ -318,7 +340,13 @@ export const projects: Project[] = [
   <li>Resources for every stage</li>
 </ul>
 <h3>What we built</h3>
-<p>The accountability web app and its back end, the founder dashboard, and media and video services, sharing a back end with CoFoundersLab.</p>
+<ul>
+  <li><strong>The accountability web app</strong> and its back end</li>
+  <li><strong>The founder dashboard</strong></li>
+  <li><strong>Media and video services</strong></li>
+</ul>
+<h3>Our contribution</h3>
+<p>Product engineering across the web app, back end and media services, on a back end shared with a larger startup community we also build.</p>
 `,
   },
 ];

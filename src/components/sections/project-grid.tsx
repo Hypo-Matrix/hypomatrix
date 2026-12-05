@@ -29,6 +29,20 @@ export const ProjectCard = ({ project }: { project: Project }) => (
       <p className="mt-2 line-clamp-2 text-muted-foreground">
         {project.description}
       </p>
+      {project.stats && (
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+          {project.stats.map((stat) => (
+            <span key={stat.label} className="flex items-baseline gap-1.5">
+              <span className="font-heading text-xl leading-none text-foreground">
+                {stat.value}
+              </span>
+              <span className="text-sm text-muted-foreground">
+                {stat.label}
+              </span>
+            </span>
+          ))}
+        </p>
+      )}
       {project.previewLink && !project.confidential && (
         <p className="mt-3 flex items-center gap-1.5 font-mono text-xs text-brand">
           <Globe className="size-3.5" />
