@@ -189,6 +189,7 @@ export const projects: Project[] = [
       "Docker",
       "CI/CD",
     ],
+    stats: [{ value: "950K+", label: "Users" }],
     description:
       "One of the largest startup communities online, where founders find co-founders, advice and funding. We build and run the platform end to end.",
     image: "/images/works/locked/startup-community-platform.jpg",
@@ -226,6 +227,7 @@ export const projects: Project[] = [
       "CI/CD",
       "Crypto payments",
     ],
+    stats: [{ value: "$3M+", label: "In sales" }],
     description:
       "A membership community with an affiliate hub: referral rewards, commission tracking, crypto checkout and withdrawals.",
     image: "/images/works/locked/membership-affiliate-platform.jpg",
@@ -276,13 +278,25 @@ export const projects: Project[] = [
     category: "Freelance marketplace",
     confidential: true,
     industry: "Future of work",
-    role: "Marketplace, time-tracking app, back end and dashboards",
+    role: "Marketplace, desktop timer app, back ends and dashboards",
     period: "2024 – 2026",
-    stack: ["React", "Next.js", "Node.js", "NestJS", "TypeScript", "Docker"],
+    stack: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "TypeScript",
+      "Electron",
+      "Docker",
+    ],
     image: "/images/works/locked/freelance-marketplace.jpg",
+    stats: [
+      { value: "1,000+", label: "Freelancers" },
+      { value: "$20K", label: "MRR" },
+    ],
     description:
-      "A marketplace connecting freelancers and clients, with project bidding, messaging, secure payments and a time-tracking app for billable hours.",
-    tags: ["Marketplace", "Payments", "Time tracking"],
+      "A marketplace connecting freelancers and clients, with project bidding, messaging, secure payments and a desktop timer app for billable hours.",
+    tags: ["Marketplace", "Payments", "Desktop app"],
     featured: true,
     content: `
 <p>A marketplace that connects freelancers with clients and streamlines how they work together, from the first brief to the final payment.</p>
@@ -291,11 +305,12 @@ export const projects: Project[] = [
   <li><strong>The marketplace</strong>: browse freelance services, post a project and receive competitive bids</li>
   <li><strong>Collaboration</strong>: messaging between clients and freelancers inside the platform</li>
   <li><strong>Payments</strong>: secure payment processing for freelance work</li>
-  <li><strong>A time-tracking app</strong> with its own back end, so hourly work is recorded and billed accurately</li>
+  <li><strong>A desktop timer app</strong> (Electron) for macOS and Linux: freelancers sign in, pick a contract, start the timer and log what they worked on, with work screenshots, weekly hour limits and automatic updates</li>
+  <li><strong>The timer back end</strong> that records every tracked hour, so hourly work is billed accurately</li>
   <li><strong>Dashboards</strong> for clients, freelancers and the operations team, rebuilt in a second version in 2026</li>
 </ul>
 <h3>Our contribution</h3>
-<p>We built the web front end, the back end and the time-tracking app. Together they hold more than 3,500 commits.</p>
+<p>We built the web front end, the back end, and the desktop timer app with its own back end. The web front end and back end alone hold more than 3,500 commits.</p>
 `,
   },
   {
@@ -308,6 +323,7 @@ export const projects: Project[] = [
     period: "2025 – present",
     stack: ["Next.js", "NestJS", "TypeScript", "Docker", "CI/CD"],
     icon: Mail,
+    stats: [{ value: "800K+", label: "Users" }],
     description:
       "A network where founders hold each other accountable: goal tracking, weekly live sessions, expert advice and investor sessions in one place.",
     image: "/images/works/locked/founder-accountability-network.jpg",
