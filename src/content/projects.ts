@@ -153,6 +153,7 @@ export const projects: Project[] = [
       "CI/CD",
     ],
     icon: Rocket,
+    stats: [{ value: "1,000+", label: "Websites built a month" }],
     description:
       "Describe what you want and it builds a real web app you can refine, preview and publish, with no setup and no boilerplate.",
     image: "/images/works/locked/ai-app-builder.jpg",
