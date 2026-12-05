@@ -106,6 +106,8 @@ export type Client = {
   icon?: "invert" | "silhouette";
   /** Width ÷ height of a wordmark `logo`, cropped to its ink: sizes every logo to the same area. */
   ratio?: number;
+  /** Share of that box covered by ink (0–1): bold logos are drawn a little smaller. */
+  density?: number;
 };
 
 export type Faq = { question: string; answer: string };

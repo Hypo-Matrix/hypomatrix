@@ -6,10 +6,11 @@ import Image from "next/image";
 type Props = { title?: string };
 
 /**
- * Every logo covers the same area, so a wide wordmark sits lower and a compact
- * one taller, and none looks bigger than the rest.
+ * Every logo reads the same size: the height of a typical wordmark (width ÷
+ * height of 6, a third of its box inked), nudged gently for a squarer shape and
+ * for a heavier or lighter weight.
  */
-const AREA = { sm: 2600, lg: 3800 };
+const HEIGHT = { sm: 21, lg: 27 };
 const ICON = { sm: "size-6", lg: "size-7" };
 const NAME = { sm: "text-[15px]", lg: "text-[17px]" };
 
@@ -54,8 +55,12 @@ export const ClientMark = ({
       </span>
     );
 
-  const ratio = client.ratio ?? 4;
-  const height = Math.round(Math.sqrt(AREA[size] / ratio));
+  const ratio = client.ratio ?? 6;
+  const height = Math.round(
+    HEIGHT[size] *
+      (6 / ratio) ** 0.3 *
+      (0.35 / (client.density ?? 0.35)) ** 0.5
+  );
   const width = Math.round(height * ratio);
   return (
     <Image

@@ -1,7 +1,7 @@
 import { ClientMark } from "@/components/sections/client-logos";
+import IntroFilm from "@/components/sections/intro-film";
 import BookLink from "@/components/site/book-link";
 import { LogoMark } from "@/components/site/logo";
-import VideoModal from "@/components/site/video-modal";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { clients } from "@/content/testimonials";
@@ -86,18 +86,11 @@ const HomeHero = () => (
         </div>
       </div>
 
-      {/* The intro film, framed simply. */}
+      {/* The intro film. */}
       <div
         className={`${enter} mx-auto mt-16 max-w-[1100px] delay-300 md:mt-24`}
       >
-        <div className="overflow-hidden rounded-2xl border shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)]">
-          <VideoModal
-            embedUrl={site.video.embedUrl}
-            thumbnail={site.video.thumbnail}
-            title="HypoMatrix in two minutes"
-            label="See how we work"
-          />
-        </div>
+        <IntroFilm />
       </div>
 
       {/* Who we work with. */}
