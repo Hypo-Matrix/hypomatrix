@@ -59,7 +59,7 @@ export const ClientMark = ({
   const height = Math.round(
     HEIGHT[size] *
       (6 / ratio) ** 0.3 *
-      (0.35 / (client.density ?? 0.35)) ** 0.5
+      Math.min(1.15, (0.35 / (client.density ?? 0.35)) ** 0.5)
   );
   const width = Math.round(height * ratio);
   return (

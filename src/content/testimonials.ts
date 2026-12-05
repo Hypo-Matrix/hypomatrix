@@ -54,6 +54,7 @@ export const testimonials: Testimonial[] = [
 /** Company logos in the "trusted by" grid. */
 export const clients: Client[] = [
   { name: "Cofounderslab", logo: "/images/clients/cofounderslab-logo.png", ratio: 6.74, density: 0.24 },
+  { name: "Rivelio", logo: "/images/clients/rivelio.svg", ratio: 2.73, density: 0.21 },
   { name: "ZeeWork", logo: "/images/clients/zeework-logo.png", ratio: 5.72, density: 0.47 },
   { name: "Racklify", logo: "/images/clients/racklify-logo.png", ratio: 6.26, density: 0.42 },
   { name: "Advisor Network", logo: "/images/clients/advisor-network-logo.png", ratio: 7.73, density: 0.33 },
