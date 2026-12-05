@@ -262,7 +262,7 @@ export const projects: Project[] = [
   {
     slug: "founderuplift",
     title: "FounderUplift",
-    category: "AI startup validation",
+    category: "Startup launch & validation",
     industry: "Startups & AI",
     role: "Website, back end, admin dashboard and AI research engine",
     period: "2025 – present",
@@ -276,22 +276,24 @@ export const projects: Project[] = [
       "Docker",
     ],
     description:
-      "A startup ecosystem where founders validate ideas with AI-powered market insights and customer feedback, and connect with investors.",
+      "A startup launch and validation platform: founders list their products, get featured on social media, and test new ideas with an AI research report and feedback from founders and investors.",
     image: "/images/works/founderuplift-2026.jpg",
     previewLink: "https://founderuplift.com",
-    tags: ["AI", "Startups", "Marketplace"],
+    tags: ["AI", "Startups", "Launch platform"],
     featured: true,
     content: `
-<p>FounderUplift helps founders validate an idea before they build it. It combines AI-powered market insights and real customer feedback, helps founders become investor-ready, and lets investors discover promising startups.</p>
+<p>FounderUplift helps founders launch a product, get it seen and find out whether the next idea is worth building. A launched product gets its own page, a place in a public directory and in the trending tab, and can be featured in a Collaboration Spotlight on X, LinkedIn and Instagram. A new idea gets an AI market research report and upvotes and comments from founders and investors, before any code is written.</p>
 <h3>What we built</h3>
 <ul>
-  <li><strong>The public website</strong> in Next.js, including idea exploration and the validation flow</li>
+  <li><strong>The public website</strong> in Next.js: product pages, the products directory, trending, idea listings and the validation flow</li>
+  <li><strong>Launch and promotion tools</strong>: share and click tracking for every listing, verified founder profiles and direct messages to founders and investors</li>
+  <li><strong>An AI research engine</strong> in Python that gathers and analyses market signals for each idea</li>
+  <li><strong>Pitch decks</strong> built from a validated idea</li>
   <li><strong>The API</strong> in NestJS with Drizzle ORM, the single gateway to the database</li>
   <li><strong>An internal admin dashboard</strong> in React</li>
-  <li><strong>An AI research engine</strong> in Python that gathers and analyses market signals for each idea</li>
   <li><strong>A monorepo</strong> (Turborepo) with shared validation schemas, so the website, dashboard and API always agree on the data</li>
 </ul>
-`,
+`
   },
   {
     slug: "upfounder",
