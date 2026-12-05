@@ -11,8 +11,8 @@ type Props = {
 };
 
 /**
- * A project's picture: its screenshot, or, for confidential work and products
- * without one, a designed cover in the brand colours with the project's icon.
+ * A project's picture: its screenshot; for confidential work a blurred cover
+ * under a lock; without either, a designed cover with the project's icon.
  */
 const ProjectCover = ({ project, sizes, priority, className }: Props) => (
   <div
@@ -21,7 +21,23 @@ const ProjectCover = ({ project, sizes, priority, className }: Props) => (
       className,
     )}
   >
-    {project.image && !project.confidential ? (
+    {project.image && project.confidential ? (
+      <>
+        {/* Already blurred on disk, so the real screenshot is never served. */}
+        <Image
+          src={project.image}
+          alt=""
+          fill
+          priority={priority}
+          sizes={sizes}
+          className="scale-110 object-cover transition-transform duration-700 group-hover:scale-[1.15]"
+        />
+        <span className="absolute inset-0 bg-black/35" />
+        <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-white/15 bg-black/40 text-white/90 backdrop-blur-md transition-transform duration-500 group-hover:scale-110">
+          <Lock className="size-6" strokeWidth={1.75} />
+        </span>
+      </>
+    ) : project.image ? (
       <Image
         src={project.image}
         alt={`${project.title}${project.client ? `, built for ${project.client}` : ""}`}
@@ -47,7 +63,7 @@ const ProjectCover = ({ project, sizes, priority, className }: Props) => (
     )}
     {project.confidential && (
       <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur">
-        <Lock className="size-3" /> Confidential client
+        <Lock className="size-3" /> Confidential client · NDA
       </span>
     )}
   </div>

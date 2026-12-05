@@ -91,6 +91,11 @@ const ProjectPage = async ({ params }: Props) => {
             </a>
           </Button>
         )}
+        {project.confidential && (
+          <BookLink size="lg" arrow>
+            Ask for a private walkthrough
+          </BookLink>
+        )}
       </PageHero>
 
       <Section>
