@@ -28,10 +28,9 @@ const Row = ({
             key={`${project.slug}-${index}`}
             className="w-[18rem] shrink-0 sm:w-[22rem]"
             aria-hidden={copy || undefined}
-            // Copies stay out of the tab order.
-            inert={copy || undefined}
           >
-            <ProjectCard project={project} />
+            {/* Copies stay clickable but out of the tab order. */}
+            <ProjectCard project={project} tabbable={!copy} />
           </li>
         );
       })}

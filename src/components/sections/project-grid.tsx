@@ -5,7 +5,14 @@ import { Globe } from "lucide-react";
 import Link from "next/link";
 
 /** One case study as a card: cover, client and industry, title, summary. */
-export const ProjectCard = ({ project }: { project: Project }) => (
+export const ProjectCard = ({
+  project,
+  tabbable = true,
+}: {
+  project: Project;
+  /** False for repeated copies in a scrolling row. */
+  tabbable?: boolean;
+}) => (
   <article className="group relative flex h-full flex-col gap-5">
     <ProjectCover
       project={project}
@@ -21,6 +28,7 @@ export const ProjectCard = ({ project }: { project: Project }) => (
       <h3 className="mt-2 font-heading text-subtitle">
         <Link
           href={paths.works.details(project.slug)}
+          tabIndex={tabbable ? undefined : -1}
           className="after:absolute after:inset-0"
         >
           {project.title}
